@@ -156,6 +156,22 @@ body{
 .center{text-align:center}
 .small{font-size:12.5px;color:var(--sub)}
 .hr{height:1px;background:var(--line);margin:16px 0}
+
+/* ---------- 题库选择面板 ---------- */
+.picker-mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:900;
+             display:flex;align-items:flex-end;justify-content:center}
+.picker{background:#fff;width:100%;max-width:720px;border-radius:18px 18px 0 0;
+        padding:20px 18px calc(20px + env(safe-area-inset-bottom));
+        animation:slideUp .22s ease-out}
+@keyframes slideUp{from{transform:translateY(100%);opacity:.6}
+                   to{transform:translateY(0);opacity:1}}
+.picker-title{font-size:16px;font-weight:700;text-align:center;margin-bottom:16px}
+.picker-item{display:flex;align-items:center;gap:12px;padding:14px 14px;
+             border-radius:12px;margin-bottom:9px;cursor:pointer;
+             border:1.5px solid var(--line);transition:background .12s}
+.picker-item:active{transform:scale(.99)}
+.picker-item.on{border-color:var(--pri);background:#eef3fb}
+.picker-item .tick{width:20px;font-size:17px;color:var(--pri);flex:0 0 20px}
 </style>
 </head>
 <body>
@@ -163,7 +179,19 @@ body{
 
   <!-- ============ 首页 ============ -->
   <section id="view-home" class="view active">
-    <div class="topbar"><h1>化工原理刷题</h1><span class="badge" id="homeTotal"></span></div>
+    <div class="topbar"><h1 id="homeTitle">刷题</h1><span class="badge" id="homeTotal"></span></div>
+
+    <!-- 题库切换卡片 -->
+    <div class="card clickable" onclick="openBankPicker()" style="padding:14px 16px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="font-size:21px">📚</span>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:15px;font-weight:600" id="bankName">—</div>
+          <div style="font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="bankDesc"></div>
+        </div>
+        <span style="color:var(--sub);font-size:17px">切换 ▾</span>
+      </div>
+    </div>
 
     <div class="statrow">
       <div class="stat"><span class="n" id="statAcc">–</span><span class="l">正确率</span></div>
@@ -303,19 +331,48 @@ body{
 </div>
 <div class="toast" id="toast"></div>
 
+<!-- 题库选择面板 -->
+<div id="bankPicker" class="picker-mask" style="display:none">
+  <div class="picker">
+    <div class="picker-title">选择题库</div>
+    <div id="pickerList"></div>
+    <button class="btn gray" onclick="closeBankPicker()">取消</button>
+  </div>
+</div>
+
 <script>
 "use strict";
 
 /* ============================================================ 数据层 */
-const LS_KEY = "chem_quiz_v1";
-let BANK = [];          // 全部题目
-let S = null;           // 学习进度（持久化）
-let Q = null;           // 当前答题状态
+const LS_KEY = "chem_quiz_v2";       // 新格式：多题库分组
+const LS_KEY_OLD = "chem_quiz_v1";   // 旧格式：单题库（用于迁移）
 
-function loadBank() {
-  return fetch("questions.json", { cache: "no-store" })
+let BANKS = [];      // 题库清单 [{id,name,file,desc}]
+let BANK = [];       // 当前题库的题目
+let S = null;        // 全局状态 {currentBank, banks:{bankId:{wrongBook,history,stats}}}
+let cur = null;      // 当前题库的进度引用（S.banks[currentBank]）
+let Q = null;        // 当前答题状态
+
+/* 读取题库清单 */
+function loadBanks() {
+  return fetch("banks.json", { cache: "no-store" })
     .then(r => {
-      if (!r.ok) throw new Error("questions.json 读取失败 " + r.status);
+      if (!r.ok) throw new Error("banks.json 读取失败 " + r.status);
+      return r.json();
+    })
+    .then(d => {
+      BANKS = d.banks || [];
+      if (!BANKS.length) throw new Error("banks.json 里没有题库");
+      return d;
+    });
+}
+
+/* 读取指定题库 */
+function loadBank(bankId) {
+  const meta = BANKS.find(b => b.id === bankId) || BANKS[0];
+  return fetch(meta.file, { cache: "no-store" })
+    .then(r => {
+      if (!r.ok) throw new Error(meta.file + " 读取失败 " + r.status);
       return r.json();
     })
     .then(d => {
@@ -327,18 +384,57 @@ function loadBank() {
         options: Array.isArray(q.options) ? q.options : [],
         answer: Array.isArray(q.answer) ? q.answer : [q.answer],
         analysis: q.analysis || "",
-        verified: q.verified !== false
+        verified: q.verified !== false,
+        note: q.note || ""
       }));
-      return d.meta || {};
+      return { meta: d.meta || {}, bank: meta };
     });
 }
 
+/* 读取进度（含旧格式迁移） */
 function loadState() {
+  // 1. 新格式
   try {
     const raw = localStorage.getItem(LS_KEY);
-    if (raw) return JSON.parse(raw);
-  } catch (e) { console.warn("读取进度失败", e); }
-  return { wrongBook: {}, history: [], stats: { answered: 0, correct: 0 } };
+    if (raw) {
+      const s = JSON.parse(raw);
+      if (s && s.banks && typeof s.banks === "object") {
+        s.currentBank = s.currentBank || null;
+        return s;
+      }
+    }
+  } catch (e) { console.warn("读取新格式进度失败", e); }
+
+  // 2. 旧格式迁移
+  const s = { currentBank: null, banks: {} };
+  try {
+    const raw = localStorage.getItem(LS_KEY_OLD);
+    if (raw) {
+      const old = JSON.parse(raw);
+      if (old && old.stats) {
+        s.currentBank = "principles";
+        s.banks["principles"] = {
+          wrongBook: old.wrongBook || {},
+          history: old.history || [],
+          stats: old.stats || { answered: 0, correct: 0 }
+        };
+      }
+    }
+  } catch (e) { console.warn("旧格式迁移失败", e); }
+
+  return s;
+}
+
+/* 把当前题库的进度绑定到 cur */
+function bindBankState() {
+  if (!S) return;
+  const id = S.currentBank;
+  if (!id) return;
+  const b = S.banks[id] || (S.banks[id] = {});
+  b.wrongBook = b.wrongBook || {};
+  b.history = b.history || [];
+  b.stats = b.stats || { answered: 0, correct: 0 };
+  cur = b;
 }
 
 function saveState() {
@@ -430,8 +526,16 @@ function judgeAnswer(q, resp) {
 /* ============================================================ 首页 */
 function renderHome() {
   const total = BANK.length;
-  const st = S.stats || { answered: 0, correct: 0 };
-  const wrongN = Object.keys(S.wrongBook).length;
+  const meta = (BANKS.find(b => b.id === S.currentBank)) || {};
+  const st = (cur && cur.stats) || { answered: 0, correct: 0 };
+  const wb = (cur && cur.wrongBook) || {};
+  const wrongN = Object.keys(wb).length;
+
+  const name = meta.name || "刷题";
+  $("homeTitle").textContent = name;
+  $("bankName").textContent = name;
+  $("bankDesc").textContent = meta.desc || "";
+  document.title = name;
 
   $("homeTotal").textContent = total + " 题";
   $("statDone").textContent = st.answered;
@@ -447,16 +551,66 @@ function renderHome() {
     : "";
 }
 
+/* ============================================================ 题库切换 */
+function openBankPicker() {
+  const list = $("pickerList");
+  list.innerHTML = "";
+  BANKS.forEach(b => {
+    const on = b.id === S.currentBank;
+    const d = document.createElement("div");
+    d.className = "picker-item" + (on ? " on" : "");
+    d.innerHTML = '<span class="tick">' + (on ? "✓" : "") + "</span>" +
+      '<div style="flex:1;min-width:0">' +
+      '<div style="font-size:15px;font-weight:600">' + escapeHtml(b.name) + "</div>" +
+      '<div style="font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' +
+      escapeHtml(b.desc || "") + "</div></div>";
+    d.onclick = () => switchBank(b.id);
+    list.appendChild(d);
+  });
+  $("bankPicker").style.display = "flex";
+}
+
+function closeBankPicker() {
+  $("bankPicker").style.display = "none";
+}
+
+function switchBank(bankId) {
+  if (bankId === S.currentBank) { closeBankPicker(); return; }
+
+  // 正在答题时切换，先确认
+  if (Q && (Q.mode === "exam" || Q.mode === "practice")) {
+    if (!confirm("当前答题进度会丢失，确定切换题库？")) return;
+  }
+
+  const target = BANKS.find(b => b.id === bankId) || {};
+  Q = null;
+  S.currentBank = bankId;
+  saveState();
+  closeBankPicker();
+
+  loadBank(bankId)
+    .then(() => {
+      bindBankState();
+      saveState();
+      showView("view-home");
+      renderHome();
+      toast("已切换到：" + (target.name || bankId));
+    })
+    .catch(err => {
+      toast("切换失败：" + err.message, 2600);
+    });
+}
+
 /* ============================================================ 练习模式 */
 function startPractice() {
   if (!BANK.length) { toast("题库为空"); return; }
 
   // 优先错题，其余按顺序
-  const wrongIds = Object.keys(S.wrongBook);
+  const wrongIds = Object.keys(cur.wrongBook);
   let list;
   if (wrongIds.length) {
     const wrongQs = wrongIds.map(id => BANK.find(q => q.id === id)).filter(Boolean);
-    const rest = shuffle(BANK.filter(q => !S.wrongBook[q.id]));
+    const rest = shuffle(BANK.filter(q => !cur.wrongBook[q.id]));
     list = wrongQs.concat(rest);
     toast("先练 " + wrongQs.length + " 道错题");
   } else {
@@ -616,10 +770,10 @@ function pickOption(i) {
   // 练习模式：判定后锁定；考试模式：永远可以改
   if (Q.judged && Q.judged[q.id]) return;
 
-  const cur = Q.resp[q.id] || { picked: [], text: "" };
+  const resp = Q.resp[q.id] || { picked: [], text: "" };
 
   if (q.type === "multi") {
-    const arr = cur.picked.slice();
+    const arr = resp.picked.slice();
     const pos = arr.indexOf(i);
     if (pos >= 0) arr.splice(pos, 1);
     else arr.push(i);
@@ -651,27 +805,27 @@ function doJudge() {
   Q.judged[q.id] = true;
 
   // 统计 + 错题本
-  S.stats = S.stats || { answered: 0, correct: 0 };
-  S.stats.answered++;
+  cur.stats = cur.stats || { answered: 0, correct: 0 };
+  cur.stats.answered++;
   if (r.ok) {
-    S.stats.correct++;
+    cur.stats.correct++;
     Q.right++;
     // 错题本里连续答对 2 次移出
-    const w = S.wrongBook[q.id];
+    const w = cur.wrongBook[q.id];
     if (w) {
       w.streak = (w.streak || 0) + 1;
       if (w.streak >= 2) {
-        delete S.wrongBook[q.id];
+        delete cur.wrongBook[q.id];
         toast("已掌握，移出错题本");
       }
     }
   } else {
     Q.wrong++;
-    const w = S.wrongBook[q.id] || { count: 0, streak: 0 };
+    const w = cur.wrongBook[q.id] || { count: 0, streak: 0 };
     w.count = (w.count || 0) + 1;
     w.streak = 0;
     w.last = new Date().toISOString();
-    S.wrongBook[q.id] = w;
+    cur.wrongBook[q.id] = w;
   }
   saveState();
   renderQuestion();
@@ -842,11 +996,11 @@ function submitExam(force) {
     const r = judgeAnswer(q, Q.resp[q.id]);
     if (r.ok) right++;
     else {
-      const w = S.wrongBook[q.id] || { count: 0, streak: 0 };
+      const w = cur.wrongBook[q.id] || { count: 0, streak: 0 };
       w.count = (w.count || 0) + 1;
       w.streak = 0;
       w.last = new Date().toISOString();
-      S.wrongBook[q.id] = w;
+      cur.wrongBook[q.id] = w;
     }
     detail.push({
       id: q.id,
@@ -860,18 +1014,18 @@ function submitExam(force) {
   const wrong = total - right;
   const usedMin = Math.round((Date.now() - Q.startAt) / 60000);
 
-  S.stats = S.stats || { answered: 0, correct: 0 };
-  S.stats.answered += total;
-  S.stats.correct += right;
+  cur.stats = cur.stats || { answered: 0, correct: 0 };
+  cur.stats.answered += total;
+  cur.stats.correct += right;
 
-  S.history.unshift({
+  cur.history.unshift({
     time: new Date().toISOString(),
     total: total,
     right: right,
     wrong: wrong,
     minutes: usedMin
   });
-  if (S.history.length > 50) S.history.length = 50;
+  if (cur.history.length > 50) cur.history.length = 50;
 
   saveState();
 
@@ -956,7 +1110,7 @@ function reviewPaper() {
 
 /* ============================================================ 错题本 */
 function renderWrong() {
-  const ids = Object.keys(S.wrongBook);
+  const ids = Object.keys(cur.wrongBook);
   $("wrongCount").textContent = ids.length + " 道";
   const box = $("wrongBody");
   box.innerHTML = "";
@@ -977,7 +1131,7 @@ function renderWrong() {
   ids.forEach(id => {
     const q = BANK.find(x => x.id === id);
     if (!q) return;
-    const w = S.wrongBook[id];
+    const w = cur.wrongBook[id];
     const d = document.createElement("div");
     d.className = "witem";
     d.innerHTML = '<div class="wtop"><span class="small">' +
@@ -991,7 +1145,7 @@ function renderWrong() {
 }
 
 function redoWrong() {
-  const ids = Object.keys(S.wrongBook);
+  const ids = Object.keys(cur.wrongBook);
   const list = ids.map(id => BANK.find(q => q.id === id)).filter(Boolean);
   if (!list.length) return;
   Q = { mode: "practice", list: list, idx: 0, resp: {}, judged: {}, right: 0, wrong: 0 };
@@ -1008,7 +1162,7 @@ function redoWrong() {
 
 /* ============================================================ 统计 */
 function renderStats() {
-  const st = S.stats || { answered: 0, correct: 0 };
+  const st = cur.stats || { answered: 0, correct: 0 };
   const acc = st.answered ? Math.round(st.correct / st.answered * 100) : 0;
   const body = $("statsBody");
   body.innerHTML = "";
@@ -1018,7 +1172,7 @@ function renderStats() {
   html += "累计作答：<b>" + st.answered + "</b> 题<br>";
   html += "答对：<b>" + st.correct + "</b> 题<br>";
   html += "总正确率：<b style='color:var(--pri)'>" + acc + "%</b><br>";
-  html += "错题本：<b>" + Object.keys(S.wrongBook).length + "</b> 道";
+  html += "错题本：<b>" + Object.keys(cur.wrongBook).length + "</b> 道";
   html += "</p></div>";
 
   // 分类掌握
@@ -1034,7 +1188,7 @@ function renderStats() {
     const c = q.category || "未分类";
     cats[c] = cats[c] || { total: 0, wrong: 0 };
     cats[c].total++;
-    if (S.wrongBook[q.id]) cats[c].wrong++;
+    if (cur.wrongBook[q.id]) cats[c].wrong++;
   });
   const catList = Object.keys(cats);
   if (catList.length) {
@@ -1052,9 +1206,9 @@ function renderStats() {
   }
 
   // 考试记录
-  if (S.history && S.history.length) {
+  if (cur.history && cur.history.length) {
     html2 += '<div class="card mt"><h3>考试记录</h3>';
-    S.history.slice(0, 10).forEach(h => {
+    cur.history.slice(0, 10).forEach(h => {
       const d = new Date(h.time);
       const rate = h.total ? Math.round(h.right / h.total * 100) : 0;
       html2 += '<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px">' +
@@ -1107,11 +1261,27 @@ function importData() {
     rd.onload = () => {
       try {
         const obj = JSON.parse(rd.result);
-        if (!obj || typeof obj !== "object" || !obj.stats) throw new Error("格式不对");
+        let ns;
+        if (obj && obj.banks && typeof obj.banks === "object") {
+          // 新格式（含多题库）
+          ns = obj;
+        } else if (obj && obj.stats) {
+          // 旧格式：归到当前题库
+          ns = { currentBank: S.currentBank, banks: {} };
+          ns.banks[S.currentBank] = {
+            wrongBook: obj.wrongBook || {},
+            history: obj.history || [],
+            stats: obj.stats
+          };
+        } else {
+          throw new Error("格式不对");
+        }
         if (!confirm("导入会覆盖当前进度，确定？")) return;
-        S = obj;
-        S.wrongBook = S.wrongBook || {};
-        S.history = S.history || [];
+        S = ns;
+        if (!S.currentBank || !BANKS.find(b => b.id === S.currentBank)) {
+          S.currentBank = BANKS[0].id;
+        }
+        bindBankState();
         saveState();
         renderHome();
         toast("导入成功");
@@ -1134,8 +1304,18 @@ function escapeHtml(s) {
 /* ============================================================ 启动 */
 (function boot() {
   S = loadState();
-  loadBank()
-    .then(meta => {
+  loadBanks()
+    .then(() => {
+      // 决定用哪套题库：优先用上次选的，不可用则用第一套
+      let bankId = S.currentBank;
+      if (!bankId || !BANKS.find(b => b.id === bankId)) {
+        bankId = BANKS[0].id;
+      }
+      S.currentBank = bankId;
+      return loadBank(bankId);
+    })
+    .then(({ meta }) => {
+      bindBankState();
       renderHome();
       if (meta && meta.note) console.log("题库说明：" + meta.note);
     })
@@ -1143,7 +1323,7 @@ function escapeHtml(s) {
       document.body.innerHTML =
         '<div style="padding:40px 20px;font-size:15px;line-height:2">' +
         "<h2>加载失败</h2><p>" + escapeHtml(err.message) + "</p>" +
-        "<p style='color:#888;font-size:13px'>请确认 questions.json 和 index.html 在同一目录，" +
+        "<p style='color:#888;font-size:13px'>请确认 banks.json、各题库文件和 index.html 在同一目录，" +
         "且是通过 http:// 打开而不是双击文件。</p></div>";
     });
 })();

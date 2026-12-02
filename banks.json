@@ -1,0 +1,17 @@
+{
+  "default": "principles",
+  "banks": [
+    {
+      "id": "principles",
+      "name": "化工原理",
+      "file": "bank-principles.json",
+      "desc": "沉降除尘 · 流体流动 · 输送机械"
+    },
+    {
+      "id": "20261202-2",
+      "name": "20261202-2",
+      "file": "bank-20261202-2.json",
+      "desc": "丙烯腈 · 苯乙烯 · 甲醛 · 甲醇"
+    }
+  ]
+}
