@@ -499,7 +499,7 @@ function renderQuestion() {
   const resp = Q.resp[q.id] || { picked: [], text: "" };
 
   $("qTypeLabel").textContent = TYPE_NAME[q.type] || q.type;
-  $("qCatLabel").textContent = (q.category || "") + (q.verified ? "" : " ⚠️未核对");
+  $("qCatLabel").textContent = (q.category || "") + (q.verified ? "" : " ⚠️ 答案存疑");
   $("qStem").textContent = q.stem;
 
   // 选项区
