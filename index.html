@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1f3f7a">
+<title>化工原理刷题</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#fff; --pri:#1f3f7a; --pri2:#2f5fa8;
+  --ok:#0a7a3f; --okbg:#e6f6ec; --no:#c62828; --nobg:#fdeaea;
+  --txt:#222; --sub:#7a7a7a; --line:#e4e6ea; --warn:#b26a00;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg); color:var(--txt); font-size:16px; line-height:1.65;
+  -webkit-font-smoothing:antialiased; overscroll-behavior-y:contain;
+}
+#app{max-width:720px;margin:0 auto;padding:0 14px;
+     padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.view{display:none;padding-top:18px}
+.view.active{display:block}
+
+/* ---------- 顶部 ---------- */
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:14px;min-height:42px}
+.topbar h1{font-size:19px;margin:0;font-weight:700;flex:1}
+.back{background:none;border:none;font-size:24px;padding:0 6px;cursor:pointer;color:var(--pri);line-height:1}
+.badge{font-size:12px;color:var(--sub);background:#eceef2;padding:3px 9px;border-radius:10px}
+
+/* ---------- 卡片 ---------- */
+.card{background:var(--card);border-radius:14px;padding:18px;margin-bottom:12px;
+      box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card.clickable{cursor:pointer;transition:transform .08s}
+.card.clickable:active{transform:scale(.985)}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--sub);font-size:13.5px}
+.card .big{font-size:26px;font-weight:700;color:var(--pri);margin-right:6px}
+
+/* ---------- 首页统计 ---------- */
+.statrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px}
+.stat{background:#fff;border-radius:12px;padding:14px 8px;text-align:center;
+      box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.stat .n{font-size:22px;font-weight:700;color:var(--pri);display:block;line-height:1.2}
+.stat .l{font-size:12px;color:var(--sub)}
+
+/* ---------- 题目 ---------- */
+.qmeta{display:flex;justify-content:space-between;align-items:center;
+       font-size:12.5px;color:var(--sub);margin-bottom:10px}
+.qstem{font-size:17px;line-height:1.7;margin-bottom:16px;font-weight:500}
+.opt{display:flex;gap:11px;align-items:flex-start;padding:13px 14px;margin-bottom:9px;
+     background:#fff;border:1.5px solid var(--line);border-radius:11px;cursor:pointer;
+     transition:all .12s;font-size:15.5px}
+.opt:active{transform:scale(.99)}
+.opt .tag{flex:0 0 24px;height:24px;border-radius:50%;background:#eef0f4;color:var(--sub);
+          font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.opt.sel{border-color:var(--pri);background:#eef3fb}
+.opt.sel .tag{background:var(--pri);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.right .tag{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--no);background:var(--nobg)}
+.opt.wrong .tag{background:var(--no);color:#fff}
+.opt.locked{cursor:default}
+
+/* ---------- 判定反馈 ---------- */
+.verdict{border-radius:12px;padding:14px 16px;margin:14px 0;font-size:15px}
+.verdict.ok{background:var(--okbg);border-left:4px solid var(--ok)}
+.verdict.no{background:var(--nobg);border-left:4px solid var(--no)}
+.verdict .head{font-weight:700;margin-bottom:6px}
+.verdict.ok .head{color:var(--ok)}
+.verdict.no .head{color:var(--no)}
+.analysis{font-size:14.5px;line-height:1.75;color:#333;background:#fafbfc;
+          border-radius:10px;padding:12px 14px;margin-top:10px;
+          border-left:3px solid #d5dae2}
+.analysis b{color:var(--pri)}
+
+/* ---------- 填空 ---------- */
+.fillinput{width:100%;padding:14px;font-size:16px;border:1.5px solid var(--line);
+           border-radius:11px;outline:none;font-family:inherit}
+.fillinput:focus{border-color:var(--pri);background:#f8fafd}
+
+/* ---------- 按钮 ---------- */
+.btn{display:block;width:100%;padding:15px;border:none;border-radius:12px;
+     font-size:16px;font-weight:600;cursor:pointer;font-family:inherit;
+     transition:transform .08s,opacity .12s}
+.btn:active{transform:scale(.985);opacity:.9}
+.btn.pri{background:var(--pri);color:#fff}
+.btn.ghost{background:#fff;color:var(--pri);border:1.5px solid var(--pri)}
+.btn.gray{background:#eef0f4;color:#444}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;gap:10px;margin-top:14px}
+.btnrow .btn{flex:1}
+
+/* 操作按钮区：统一上边距，避免和上面的「确认作答」/判定结果贴在一起 */
+#pracActions{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+#examActions{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+#examActions .btnrow{margin-top:0}
+#sheetCard .btn{margin-top:16px}
+
+/* ---------- 考试 ---------- */
+.exambar{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;
+         padding:11px 14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06);
+         position:sticky;top:0;z-index:10}
+.exambar .timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--pri);font-size:17px}
+.exambar .prog{flex:1;font-size:13px;color:var(--sub)}
+.markbtn{background:#fff7e6;border:1px solid #f0d9a8;color:var(--warn);
+         border-radius:8px;padding:6px 11px;font-size:13px;cursor:pointer;font-family:inherit}
+.markbtn.on{background:var(--warn);color:#fff;border-color:var(--warn)}
+
+/* ---------- 题号导航 ---------- */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:8px;margin-top:10px}
+.qcell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+       border-radius:9px;background:#eef0f4;font-size:14px;cursor:pointer;font-weight:600}
+.qcell.done{background:#d7e6d9;color:var(--ok)}
+.qcell.marked{background:#fdeccb;color:var(--warn)}
+.qcell.cur{outline:2.5px solid var(--pri)}
+
+/* ---------- 成绩 ---------- */
+.scorehero{text-align:center;padding:26px 0 18px}
+.scorehero .num{font-size:56px;font-weight:800;line-height:1;color:var(--pri)}
+.scorehero .lbl{color:var(--sub);font-size:14px;margin-top:8px}
+.resultlist{margin-top:8px}
+.ritem{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:9px;
+       box-shadow:0 1px 3px rgba(0,0,0,.05);border-left:4px solid var(--line);cursor:pointer}
+.ritem.ok{border-left-color:var(--ok)}
+.ritem.no{border-left-color:var(--no)}
+.ritem .rno{font-size:12.5px;color:var(--sub);margin-bottom:3px}
+.ritem .rstem{font-size:14.5px;line-height:1.5;
+              overflow:hidden;text-overflow:ellipsis;display:-webkit-box;
+              -webkit-line-clamp:2;-webkit-box-orient:vertical}
+
+/* ---------- 错题本 ---------- */
+.witem{background:#fff;border-radius:12px;padding:15px 16px;margin-bottom:10px;
+       box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.witem .wtop{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}
+.witem .wcount{font-size:12px;color:var(--no);background:var(--nobg);
+               padding:2px 8px;border-radius:8px;white-space:nowrap}
+.witem .wstem{font-size:15px;line-height:1.6}
+
+/* ---------- 空状态 ---------- */
+.empty{text-align:center;padding:52px 20px;color:var(--sub)}
+.empty .ico{font-size:42px;margin-bottom:12px;opacity:.5}
+.empty p{margin:6px 0;font-size:14.5px}
+
+/* ---------- 提示 ---------- */
+.toast{position:fixed;left:50%;bottom:calc(32px + env(safe-area-inset-bottom));
+       transform:translateX(-50%);background:rgba(30,32,38,.92);color:#fff;
+       padding:11px 20px;border-radius:22px;font-size:14px;z-index:999;
+       opacity:0;transition:opacity .22s;pointer-events:none;max-width:86%}
+.toast.show{opacity:1}
+
+.mt{margin-top:14px}
+.mb{margin-bottom:14px}
+.center{text-align:center}
+.small{font-size:12.5px;color:var(--sub)}
+.hr{height:1px;background:var(--line);margin:16px 0}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ 首页 ============ -->
+  <section id="view-home" class="view active">
+    <div class="topbar"><h1>化工原理刷题</h1><span class="badge" id="homeTotal"></span></div>
+
+    <div class="statrow">
+      <div class="stat"><span class="n" id="statAcc">–</span><span class="l">正确率</span></div>
+      <div class="stat"><span class="n" id="statDone">0</span><span class="l">已练题数</span></div>
+      <div class="stat"><span class="n" id="statWrong">0</span><span class="l">错题数</span></div>
+    </div>
+
+    <div class="card clickable" onclick="startPractice()">
+      <h3>📖 练习模式</h3>
+      <p>答完立即判定对错，并显示解析。错的自动进错题本。</p>
+    </div>
+
+    <div class="card clickable" onclick="startExam()">
+      <h3>📝 考试模式</h3>
+      <p>随机抽题、计时作答、可跳题标记，交卷后统一给出成绩与解析。</p>
+    </div>
+
+    <div class="card clickable" onclick="showView('view-wrong');renderWrong()">
+      <h3>📕 错题本</h3>
+      <p id="wrongHint">答错的题会自动收进来。</p>
+    </div>
+
+    <div class="card clickable" onclick="showView('view-stats');renderStats()">
+      <h3>📊 统计</h3>
+      <p>正确率、分类掌握情况、考试记录。</p>
+    </div>
+
+    <p class="small center mt" id="homeMeta"></p>
+  </section>
+
+  <!-- ============ 答题（练习/考试共用） ============ -->
+  <section id="view-quiz" class="view">
+    <div class="topbar">
+      <button class="back" onclick="quitQuiz()">‹</button>
+      <h1 id="quizTitle">练习</h1>
+      <span class="badge" id="quizMode"></span>
+    </div>
+
+    <!-- 考试条 -->
+    <div id="examBar" class="exambar" style="display:none">
+      <span class="timer" id="examTimer">00:00</span>
+      <span class="prog" id="examProg"></span>
+      <button class="markbtn" id="markBtn" onclick="toggleMark()">标记</button>
+    </div>
+
+    <!-- 练习进度条 -->
+    <div id="pracBar" class="qmeta">
+      <span id="pracProg"></span>
+      <span id="pracScore"></span>
+    </div>
+
+    <div class="card">
+      <div class="qmeta">
+        <span id="qTypeLabel"></span>
+        <span id="qCatLabel"></span>
+      </div>
+      <div class="qstem" id="qStem"></div>
+      <div id="qOptions"></div>
+
+      <!-- 判定结果 -->
+      <div id="qVerdict"></div>
+
+      <!-- 练习模式按钮 -->
+      <div id="pracActions" style="display:none">
+        <button class="btn pri" onclick="nextQuestion()">下一题</button>
+      </div>
+
+      <!-- 考试模式按钮 -->
+      <div id="examActions" style="display:none">
+        <div class="btnrow">
+          <button class="btn gray" onclick="prevQuestion()">上一题</button>
+          <button class="btn pri" onclick="nextQuestion()">下一题</button>
+        </div>
+        <button class="btn ghost mt" onclick="gotoSheet()">答题卡</button>
+      </div>
+    </div>
+
+    <!-- 答题卡 -->
+    <div id="sheetCard" class="card" style="display:none">
+      <h3>答题卡</h3>
+      <p class="small mb">点击题号跳转。绿色=已答，橙色=已标记。</p>
+      <div class="qgrid" id="sheetGrid"></div>
+      <button class="btn pri mt" onclick="submitExam()">交卷</button>
+    </div>
+  </section>
+
+  <!-- ============ 成绩 ============ -->
+  <section id="view-result" class="view">
+    <div class="topbar"><h1>成绩</h1></div>
+    <div class="card">
+      <div class="scorehero">
+        <div class="num" id="resScore">0</div>
+        <div class="lbl" id="resLbl"></div>
+      </div>
+      <div class="statrow" style="margin-bottom:0">
+        <div class="stat"><span class="n" id="resRight">0</span><span class="l">答对</span></div>
+        <div class="stat"><span class="n" id="resWrong">0</span><span class="l">答错</span></div>
+        <div class="stat"><span class="n" id="resTime">0</span><span class="l">用时(分)</span></div>
+      </div>
+    </div>
+    <div class="card clickable" onclick="reviewPaper()">
+      <h3>📄 查看答卷</h3>
+      <p>逐题查看对错与解析</p>
+    </div>
+    <button class="btn ghost mt" onclick="showView('view-home');renderHome()">返回首页</button>
+    <div class="resultlist mt" id="resList"></div>
+  </section>
+
+  <!-- ============ 答卷回顾 ============ -->
+  <section id="view-review" class="view">
+    <div class="topbar">
+      <button class="back" onclick="showView('view-result')">‹</button>
+      <h1>答卷回顾</h1>
+    </div>
+    <div id="reviewBody"></div>
+  </section>
+
+  <!-- ============ 错题本 ============ -->
+  <section id="view-wrong" class="view">
+    <div class="topbar">
+      <button class="back" onclick="showView('view-home');renderHome()">‹</button>
+      <h1>错题本</h1>
+      <span class="badge" id="wrongCount"></span>
+    </div>
+    <div id="wrongBody"></div>
+  </section>
+
+  <!-- ============ 统计 ============ -->
+  <section id="view-stats" class="view">
+    <div class="topbar">
+      <button class="back" onclick="showView('view-home');renderHome()">‹</button>
+      <h1>统计</h1>
+    </div>
+    <div id="statsBody"></div>
+  </section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/* ============================================================ 数据层 */
+const LS_KEY = "chem_quiz_v1";
+let BANK = [];          // 全部题目
+let S = null;           // 学习进度（持久化）
+let Q = null;           // 当前答题状态
+
+function loadBank() {
+  return fetch("questions.json", { cache: "no-store" })
+    .then(r => {
+      if (!r.ok) throw new Error("questions.json 读取失败 " + r.status);
+      return r.json();
+    })
+    .then(d => {
+      BANK = (d.questions || []).map((q, i) => ({
+        id: q.id || ("Q" + (i + 1)),
+        type: q.type || "single",
+        category: q.category || "",
+        stem: q.stem || "",
+        options: Array.isArray(q.options) ? q.options : [],
+        answer: Array.isArray(q.answer) ? q.answer : [q.answer],
+        analysis: q.analysis || "",
+        verified: q.verified !== false
+      }));
+      return d.meta || {};
+    });
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) { console.warn("读取进度失败", e); }
+  return { wrongBook: {}, history: [], stats: { answered: 0, correct: 0 } };
+}
+
+function saveState() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(S)); }
+  catch (e) { toast("保存失败（存储空间不足？）"); }
+}
+
+/* ============================================================ 工具 */
+function $(id) { return document.getElementById(id); }
+
+function toast(msg, ms) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.classList.remove("show"), ms || 1900);
+}
+
+function showView(id) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  $(id).classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+function shuffle(a) {
+  const r = a.slice();
+  for (let i = r.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [r[i], r[j]] = [r[j], r[i]];
+  }
+  return r;
+}
+
+function fmtTime(sec) {
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+
+const TYPE_NAME = { single: "单选题", judge: "判断题", multi: "多选题", fill: "填空题" };
+const LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H"];
+
+/* 归一化（填空题判分用）：去空格、标点、全角转半角、小写 */
+function norm(s) {
+  return String(s || "")
+    .replace(/[\uFF01-\uFF5E]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+    .replace(/\s+/g, "")
+    .replace(/[，。、；：？！,.;:?!"'“”‘’（）()【】\[\]《》<>·\-—_]/g, "")
+    .toLowerCase();
+}
+
+/* ============================================================ 判分 */
+function judgeAnswer(q, resp) {
+  if (q.type === "fill") {
+    if (!resp || !resp.text) return { ok: false, detail: "未作答" };
+    const u = norm(resp.text);
+    if (!u) return { ok: false, detail: "未作答" };
+    const cands = q.answer.map(norm).filter(x => x);
+    if (cands.includes(u)) return { ok: true, detail: "" };
+    // 宽容：包含关系也算对（两者长度都不少于 2）
+    for (const c of cands) {
+      if (c.length >= 2 && u.length >= 2 && (u.includes(c) || c.includes(u))) {
+        return { ok: true, detail: "（宽松匹配）" };
+      }
+    }
+    return { ok: false, detail: "" };
+  }
+
+  const picked = (resp && resp.picked) || [];
+  const ans = q.answer.slice().sort((a, b) => a - b);
+  const p = picked.slice().sort((a, b) => a - b);
+
+  const same = ans.length === p.length && ans.every((v, i) => v === p[i]);
+
+  if (q.type === "multi") {
+    if (same) return { ok: true, detail: "" };
+    if (p.length === 0) return { ok: false, detail: "未作答" };
+    // 给具体反馈
+    const missed = ans.filter(x => !p.includes(x));
+    const extra = p.filter(x => !ans.includes(x));
+    let msg = [];
+    if (missed.length) msg.push("少选了 " + missed.length + " 个");
+    if (extra.length) msg.push("多选了 " + extra.length + " 个");
+    return { ok: false, detail: msg.join("，") };
+  }
+
+  return { ok: same, detail: p.length === 0 ? "未作答" : "" };
+}
+
+/* ============================================================ 首页 */
+function renderHome() {
+  const total = BANK.length;
+  const st = S.stats || { answered: 0, correct: 0 };
+  const wrongN = Object.keys(S.wrongBook).length;
+
+  $("homeTotal").textContent = total + " 题";
+  $("statDone").textContent = st.answered;
+  $("statWrong").textContent = wrongN;
+  $("statAcc").textContent = st.answered
+    ? Math.round(st.correct / st.answered * 100) + "%"
+    : "–";
+  $("wrongHint").textContent = wrongN
+    ? "当前有 " + wrongN + " 道错题待复习。"
+    : "还没有错题，继续保持。";
+  $("homeMeta").textContent = total
+    ? "题库 " + total + " 道 · 数据存在本机浏览器"
+    : "";
+}
+
+/* ============================================================ 练习模式 */
+function startPractice() {
+  if (!BANK.length) { toast("题库为空"); return; }
+
+  // 优先错题，其余按顺序
+  const wrongIds = Object.keys(S.wrongBook);
+  let list;
+  if (wrongIds.length) {
+    const wrongQs = wrongIds.map(id => BANK.find(q => q.id === id)).filter(Boolean);
+    const rest = shuffle(BANK.filter(q => !S.wrongBook[q.id]));
+    list = wrongQs.concat(rest);
+    toast("先练 " + wrongQs.length + " 道错题");
+  } else {
+    list = shuffle(BANK);
+  }
+
+  Q = {
+    mode: "practice",
+    list: list,
+    idx: 0,
+    resp: {},
+    judged: {},     // id -> true
+    // 练习统计
+    right: 0, wrong: 0
+  };
+  $("quizTitle").textContent = "练习";
+  $("quizMode").textContent = "即时判定";
+  $("examBar").style.display = "none";
+  $("pracBar").style.display = "";
+  $("pracActions").style.display = "";
+  $("examActions").style.display = "none";
+  $("sheetCard").style.display = "none";
+  showView("view-quiz");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = Q.list[Q.idx];
+  if (!q) {
+    // 考试模式下不该走到这里；练习模式正常收尾
+    if (Q.mode === "practice") finishPractice();
+    return;
+  }
+
+  const isPractice = Q.mode === "practice";
+  // 只有练习模式才存在「已判定」状态。考试模式下 Q.judged 可能不存在，
+  // 这里必须做安全访问 —— 直接 Q.judged[q.id] 会在考试模式抛 TypeError，
+  // 导致整个渲染函数崩掉（题目不显示、按钮失效）。
+  const judged = isPractice && !!(Q.judged && Q.judged[q.id]);
+  const resp = Q.resp[q.id] || { picked: [], text: "" };
+
+  $("qTypeLabel").textContent = TYPE_NAME[q.type] || q.type;
+  $("qCatLabel").textContent = (q.category || "") + (q.verified ? "" : " ⚠️未核对");
+  $("qStem").textContent = q.stem;
+
+  // 选项区
+  const box = $("qOptions");
+  box.innerHTML = "";
+
+  if (q.type === "fill") {
+    const inp = document.createElement("input");
+    inp.className = "fillinput";
+    inp.type = "text";
+    inp.placeholder = "在此输入答案";
+    inp.value = resp.text || "";
+    inp.disabled = judged;
+    inp.oninput = () => {
+      Q.resp[q.id] = Q.resp[q.id] || { picked: [], text: "" };
+      Q.resp[q.id].text = inp.value;
+    };
+    inp.onkeydown = (e) => {
+      if (e.key === "Enter" && Q.mode === "practice" && !judged) {
+        e.preventDefault(); doJudge();
+      }
+    };
+    box.appendChild(inp);
+
+    // 「确认作答」只在练习模式出现；考试模式只记录答案不判定
+    if (Q.mode === "practice" && !judged) {
+      const b = document.createElement("button");
+      b.className = "btn pri mt";
+      b.textContent = "确认作答";
+      b.onclick = doJudge;
+      box.appendChild(b);
+    }
+  } else {
+    q.options.forEach((txt, i) => {
+      const d = document.createElement("div");
+      d.className = "opt";
+      let cls = "";
+      const isPicked = (resp.picked || []).includes(i);
+      const isRight = q.answer.includes(i);
+
+      if (judged) {
+        cls = "locked";
+        if (isRight) cls += " right";
+        else if (isPicked) cls += " wrong";
+      } else if (isPicked) {
+        cls = "sel";
+      }
+      d.className = "opt " + cls;
+
+      const tag = document.createElement("div");
+      tag.className = "tag";
+      tag.textContent = LETTERS[i] || (i + 1);
+      const span = document.createElement("div");
+      span.style.flex = "1";
+      span.textContent = txt;
+      d.appendChild(tag);
+      d.appendChild(span);
+
+      if (!judged) {
+        d.onclick = () => pickOption(i);
+      }
+      box.appendChild(d);
+    });
+
+    // 判断题/单选题：练习模式选了自动判；多选题需点「确认作答」（仅练习模式）
+    if (Q.mode === "practice" && !judged && q.type === "multi") {
+      const b = document.createElement("button");
+      b.className = "btn pri mt";
+      b.textContent = "确认作答";
+      b.onclick = doJudge;
+      box.appendChild(b);
+    }
+  }
+
+  // 判定结果
+  const vbox = $("qVerdict");
+  vbox.innerHTML = "";
+  if (judged) {
+    const r = judgeAnswer(q, resp);
+    const div = document.createElement("div");
+    div.className = "verdict " + (r.ok ? "ok" : "no");
+    let html = '<div class="head">' + (r.ok ? "✓ 回答正确" : "✗ 回答错误") + "</div>";
+    if (!r.ok) {
+      html += '<div style="font-size:14px;margin-bottom:6px">';
+      if (q.type === "fill") {
+        html += "正确答案：" + q.answer.join(" 或 ");
+      } else {
+        html += "正确答案：" + q.answer.map(i => LETTERS[i]).join("") +
+                (r.detail ? "（" + r.detail + "）" : "");
+      }
+      html += "</div>";
+    }
+    if (q.analysis) {
+      html += '<div class="analysis"><b>解析：</b>' + escapeHtml(q.analysis) + "</div>";
+    }
+    div.innerHTML = html;
+    vbox.appendChild(div);
+  }
+
+  // 进度 + 操作按钮的显隐
+  if (Q.mode === "practice") {
+    $("pracProg").textContent = "第 " + (Q.idx + 1) + " / " + Q.list.length + " 题";
+    $("pracScore").textContent = "✓ " + Q.right + "　✗ " + Q.wrong;
+    // 未判定时不显示「下一题」——否则它会和「确认作答」挤在一起，
+    // 让人以为两个按钮重叠了。判定之后才出现「下一题」。
+    $("pracActions").style.display = judged ? "" : "none";
+  } else {
+    updateExamUI();
+  }
+}
+
+function pickOption(i) {
+  const q = Q.list[Q.idx];
+  // 练习模式：判定后锁定；考试模式：永远可以改
+  if (Q.judged && Q.judged[q.id]) return;
+
+  const cur = Q.resp[q.id] || { picked: [], text: "" };
+
+  if (q.type === "multi") {
+    const arr = cur.picked.slice();
+    const pos = arr.indexOf(i);
+    if (pos >= 0) arr.splice(pos, 1);
+    else arr.push(i);
+    Q.resp[q.id] = { picked: arr, text: "" };
+    renderQuestion();
+  } else {
+    Q.resp[q.id] = { picked: [i], text: "" };
+    renderQuestion();
+    // 只有练习模式才「选了立即判定」；考试模式只记录答案
+    if (Q.mode === "practice") doJudge();
+  }
+}
+
+function doJudge() {
+  const q = Q.list[Q.idx];
+  if (Q.judged[q.id]) return;
+
+  const resp = Q.resp[q.id];
+  if (!resp) { toast("请先作答"); return; }
+
+  if (q.type === "fill" && !String(resp.text || "").trim()) {
+    toast("请先输入答案"); return;
+  }
+  if (q.type !== "fill" && (!resp.picked || !resp.picked.length)) {
+    toast("请先选择"); return;
+  }
+
+  const r = judgeAnswer(q, resp);
+  Q.judged[q.id] = true;
+
+  // 统计 + 错题本
+  S.stats = S.stats || { answered: 0, correct: 0 };
+  S.stats.answered++;
+  if (r.ok) {
+    S.stats.correct++;
+    Q.right++;
+    // 错题本里连续答对 2 次移出
+    const w = S.wrongBook[q.id];
+    if (w) {
+      w.streak = (w.streak || 0) + 1;
+      if (w.streak >= 2) {
+        delete S.wrongBook[q.id];
+        toast("已掌握，移出错题本");
+      }
+    }
+  } else {
+    Q.wrong++;
+    const w = S.wrongBook[q.id] || { count: 0, streak: 0 };
+    w.count = (w.count || 0) + 1;
+    w.streak = 0;
+    w.last = new Date().toISOString();
+    S.wrongBook[q.id] = w;
+  }
+  saveState();
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (Q.mode === "practice") {
+    const q = Q.list[Q.idx];
+    if (!Q.judged[q.id]) { toast("请先作答"); return; }
+    if (Q.idx < Q.list.length - 1) {
+      Q.idx++;
+      renderQuestion();
+    } else {
+      finishPractice();
+    }
+  } else {
+    if (Q.idx < Q.list.length - 1) {
+      Q.idx++;
+      renderQuestion();
+    } else {
+      toast("已经是最后一题");
+    }
+  }
+}
+
+function prevQuestion() {
+  if (Q.mode !== "exam") return;
+  if (Q.idx > 0) { Q.idx--; renderQuestion(); }
+  else toast("已经是第一题");
+}
+
+function finishPractice() {
+  const total = Q.right + Q.wrong;
+  const acc = total ? Math.round(Q.right / total * 100) : 0;
+  toast("练习结束：答对 " + Q.right + " / " + total + "（" + acc + "%）", 3200);
+  showView("view-home");
+  renderHome();
+}
+
+function quitQuiz() {
+  if (Q && Q.mode === "exam") {
+    if (!confirm("考试还没交卷，确定退出？退出后本次作答记录丢失。")) return;
+  }
+  Q = null;
+  showView("view-home");
+  renderHome();
+}
+
+/* ============================================================ 考试模式 */
+const EXAM_SIZE = 100;   // 需求：随机抽 100 道
+const EXAM_MINUTES = 90; // 时长
+
+function startExam() {
+  if (!BANK.length) { toast("题库为空"); return; }
+
+  const n = Math.min(EXAM_SIZE, BANK.length);
+  const picked = shuffle(BANK).slice(0, n);
+
+  if (BANK.length < EXAM_SIZE) {
+    toast("题库只有 " + BANK.length + " 道，本次全部抽取", 2600);
+  }
+
+  Q = {
+    mode: "exam",
+    list: picked,
+    idx: 0,
+    resp: {},
+    judged: {},        // 考试模式不使用，但保留字段避免安全访问问题
+    marked: {},
+    startAt: Date.now(),
+    limitSec: EXAM_MINUTES * 60,
+    submitted: false
+  };
+
+  $("quizTitle").textContent = "考试";
+  $("quizMode").textContent = n + " 题 / " + EXAM_MINUTES + " 分钟";
+  $("examBar").style.display = "";
+  $("pracBar").style.display = "none";
+  $("pracActions").style.display = "none";
+  $("examActions").style.display = "";
+  $("sheetCard").style.display = "none";
+  showView("view-quiz");
+  renderQuestion();
+  startTimer();
+}
+
+let _timerHandle = null;
+
+function startTimer() {
+  stopTimer();
+  _timerHandle = setInterval(() => {
+    if (!Q || Q.mode !== "exam" || Q.submitted) { stopTimer(); return; }
+    const used = Math.floor((Date.now() - Q.startAt) / 1000);
+    const left = Q.limitSec - used;
+    if (left <= 0) {
+      $("examTimer").textContent = "00:00";
+      stopTimer();
+      toast("时间到，自动交卷", 2400);
+      submitExam(true);
+      return;
+    }
+    $("examTimer").textContent = fmtTime(left);
+  }, 500);
+}
+
+function stopTimer() {
+  if (_timerHandle) { clearInterval(_timerHandle); _timerHandle = null; }
+}
+
+function updateExamUI() {
+  const q = Q.list[Q.idx];
+  $("examProg").textContent = (Q.idx + 1) + " / " + Q.list.length;
+  const mb = $("markBtn");
+  if (Q.marked[q.id]) { mb.classList.add("on"); mb.textContent = "已标记"; }
+  else { mb.classList.remove("on"); mb.textContent = "标记"; }
+}
+
+function toggleMark() {
+  if (!Q || Q.mode !== "exam") return;
+  const q = Q.list[Q.idx];
+  if (Q.marked[q.id]) delete Q.marked[q.id];
+  else Q.marked[q.id] = true;
+  updateExamUI();
+}
+
+function gotoSheet() {
+  const card = $("sheetCard");
+  card.style.display = "";
+  const grid = $("sheetGrid");
+  grid.innerHTML = "";
+  Q.list.forEach((q, i) => {
+    const c = document.createElement("div");
+    let cls = "qcell";
+    const r = Q.resp[q.id];
+    const done = r && ((r.picked && r.picked.length) || (r.text && r.text.trim()));
+    if (done) cls += " done";
+    if (Q.marked[q.id]) cls += " marked";
+    if (i === Q.idx) cls += " cur";
+    c.className = cls;
+    c.textContent = i + 1;
+    c.onclick = () => { Q.idx = i; renderQuestion(); gotoSheet(); };
+    grid.appendChild(c);
+  });
+  card.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function submitExam(force) {
+  if (!Q || Q.mode !== "exam" || Q.submitted) return;
+  if (!force) {
+    const unanswered = Q.list.filter(q => {
+      const r = Q.resp[q.id];
+      return !r || !((r.picked && r.picked.length) || (r.text && r.text.trim()));
+    }).length;
+    if (unanswered > 0) {
+      if (!confirm("还有 " + unanswered + " 题未作答，确定交卷？")) return;
+    } else {
+      if (!confirm("确定交卷？交卷后不能再修改。")) return;
+    }
+  }
+
+  Q.submitted = true;
+  stopTimer();
+
+  // 评分
+  let right = 0;
+  const detail = [];
+  Q.list.forEach(q => {
+    const r = judgeAnswer(q, Q.resp[q.id]);
+    if (r.ok) right++;
+    else {
+      const w = S.wrongBook[q.id] || { count: 0, streak: 0 };
+      w.count = (w.count || 0) + 1;
+      w.streak = 0;
+      w.last = new Date().toISOString();
+      S.wrongBook[q.id] = w;
+    }
+    detail.push({
+      id: q.id,
+      ok: r.ok,
+      resp: Q.resp[q.id] || null,
+      detail: r.detail || ""
+    });
+  });
+
+  const total = Q.list.length;
+  const wrong = total - right;
+  const usedMin = Math.round((Date.now() - Q.startAt) / 60000);
+
+  S.stats = S.stats || { answered: 0, correct: 0 };
+  S.stats.answered += total;
+  S.stats.correct += right;
+
+  S.history.unshift({
+    time: new Date().toISOString(),
+    total: total,
+    right: right,
+    wrong: wrong,
+    minutes: usedMin
+  });
+  if (S.history.length > 50) S.history.length = 50;
+
+  saveState();
+
+  _lastResult = { right: right, wrong: wrong, total: total, usedMin: usedMin, detail: detail };
+
+  $("resScore").textContent = Math.round(right / total * 100);
+  $("resLbl").textContent = "得分（满分 100）";
+  $("resRight").textContent = right;
+  $("resWrong").textContent = wrong;
+  $("resTime").textContent = usedMin;
+
+  // 结果列表（只显示错题）
+  const list = $("resList");
+  list.innerHTML = "";
+  const wrongItems = Q.list.filter((q, i) => !_lastResult.detail[i].ok);
+  if (wrongItems.length) {
+    const h = document.createElement("p");
+    h.className = "small mb";
+    h.textContent = "错题 " + wrongItems.length + " 道（点开看解析）";
+    list.appendChild(h);
+  }
+  Q.list.forEach((q, i) => {
+    const d = _lastResult.detail[i];
+    const item = document.createElement("div");
+    item.className = "ritem " + (d.ok ? "ok" : "no");
+    item.innerHTML = '<div class="rno">第 ' + (i + 1) + " 题 · " +
+      (TYPE_NAME[q.type] || "") + " · " + (d.ok ? "✓ 对" : "✗ 错") + "</div>" +
+      '<div class="rstem">' + escapeHtml(q.stem) + "</div>";
+    item.onclick = () => { reviewFocus = i; reviewPaper(); };
+    list.appendChild(item);
+  });
+
+  showView("view-result");
+}
+
+let _lastResult = null;
+let reviewFocus = 0;
+
+function reviewPaper() {
+  if (!Q || !_lastResult) return;
+  const body = $("reviewBody");
+  body.innerHTML = "";
+  Q.list.forEach((q, i) => {
+    const d = _lastResult.detail[i];
+    const card = document.createElement("div");
+    card.className = "card";
+    let html = '<div class="qmeta"><span>第 ' + (i + 1) + " 题 · " +
+      (TYPE_NAME[q.type] || "") + "</span><span>" +
+      (q.category || "") + "</span></div>";
+    html += '<div class="qstem" style="font-size:15.5px">' + escapeHtml(q.stem) + "</div>";
+
+    const resp = d.resp || { picked: [], text: "" };
+    if (q.type === "fill") {
+      html += '<div style="font-size:14px;margin-bottom:8px">你的答案：' +
+        (resp.text ? escapeHtml(resp.text) : "（未作答）") + "</div>";
+      html += '<div style="font-size:14px;color:var(--ok);margin-bottom:8px">正确答案：' +
+        escapeHtml(q.answer.join(" 或 ")) + "</div>";
+    } else {
+      q.options.forEach((txt, oi) => {
+        const isAns = q.answer.includes(oi);
+        const isPick = (resp.picked || []).includes(oi);
+        let color = "inherit", mark = "";
+        if (isAns) { color = "var(--ok)"; mark = " ✓"; }
+        if (isPick && !isAns) { color = "var(--no)"; mark = " ✗（你选的）"; }
+        else if (isPick && isAns) { mark = " ✓（你选的）"; }
+        html += '<div style="font-size:14.5px;margin:3px 0;color:' + color + '">' +
+          LETTERS[oi] + ". " + escapeHtml(txt) + mark + "</div>";
+      });
+    }
+
+    html += '<div class="verdict ' + (d.ok ? "ok" : "no") + '" style="margin-top:12px">' +
+      '<div class="head">' + (d.ok ? "✓ 回答正确" : "✗ 回答错误") + "</div></div>";
+
+    if (q.analysis) {
+      html += '<div class="analysis"><b>解析：</b>' + escapeHtml(q.analysis) + "</div>";
+    }
+    card.innerHTML = html;
+    body.appendChild(card);
+  });
+  showView("view-review");
+}
+
+/* ============================================================ 错题本 */
+function renderWrong() {
+  const ids = Object.keys(S.wrongBook);
+  $("wrongCount").textContent = ids.length + " 道";
+  const box = $("wrongBody");
+  box.innerHTML = "";
+
+  if (!ids.length) {
+    box.innerHTML = '<div class="empty"><div class="ico">🎉</div>' +
+      "<p>还没有错题</p><p>答错的题会自动收进来</p></div>";
+    return;
+  }
+
+  // 重做按钮
+  const btn = document.createElement("button");
+  btn.className = "btn pri mb";
+  btn.textContent = "重做全部错题（" + ids.length + " 道）";
+  btn.onclick = redoWrong;
+  box.appendChild(btn);
+
+  ids.forEach(id => {
+    const q = BANK.find(x => x.id === id);
+    if (!q) return;
+    const w = S.wrongBook[id];
+    const d = document.createElement("div");
+    d.className = "witem";
+    d.innerHTML = '<div class="wtop"><span class="small">' +
+      (TYPE_NAME[q.type] || "") + " · " + (q.category || "") +
+      '</span><span class="wcount">错 ' + (w.count || 1) + " 次</span></div>" +
+      '<div class="wstem">' + escapeHtml(q.stem) + "</div>" +
+      '<div class="analysis" style="margin-top:10px"><b>解析：</b>' +
+      escapeHtml(q.analysis || "（无解析）") + "</div>";
+    box.appendChild(d);
+  });
+}
+
+function redoWrong() {
+  const ids = Object.keys(S.wrongBook);
+  const list = ids.map(id => BANK.find(q => q.id === id)).filter(Boolean);
+  if (!list.length) return;
+  Q = { mode: "practice", list: list, idx: 0, resp: {}, judged: {}, right: 0, wrong: 0 };
+  $("quizTitle").textContent = "错题重做";
+  $("quizMode").textContent = list.length + " 道";
+  $("examBar").style.display = "none";
+  $("pracBar").style.display = "";
+  $("pracActions").style.display = "";
+  $("examActions").style.display = "none";
+  $("sheetCard").style.display = "none";
+  showView("view-quiz");
+  renderQuestion();
+}
+
+/* ============================================================ 统计 */
+function renderStats() {
+  const st = S.stats || { answered: 0, correct: 0 };
+  const acc = st.answered ? Math.round(st.correct / st.answered * 100) : 0;
+  const body = $("statsBody");
+  body.innerHTML = "";
+
+  let html = '<div class="card"><h3>总览</h3>';
+  html += '<p style="font-size:14px;line-height:2">';
+  html += "累计作答：<b>" + st.answered + "</b> 题<br>";
+  html += "答对：<b>" + st.correct + "</b> 题<br>";
+  html += "总正确率：<b style='color:var(--pri)'>" + acc + "%</b><br>";
+  html += "错题本：<b>" + Object.keys(S.wrongBook).length + "</b> 道";
+  html += "</p></div>";
+
+  // 分类掌握
+  const catMap = {};
+  body.innerHTML = html;
+  body.appendChild(makeEl(html));
+
+  // 重新组织：直接 innerHTML 拼
+  let html2 = "";
+  // 分类统计（基于错题本推断，简版）
+  const cats = {};
+  BANK.forEach(q => {
+    const c = q.category || "未分类";
+    cats[c] = cats[c] || { total: 0, wrong: 0 };
+    cats[c].total++;
+    if (S.wrongBook[q.id]) cats[c].wrong++;
+  });
+  const catList = Object.keys(cats);
+  if (catList.length) {
+    html2 += '<div class="card mt"><h3>按分类</h3><p style="font-size:13.5px;color:var(--sub);margin-bottom:10px">' +
+      "错题数 / 该分类总题数</p>";
+    catList.forEach(c => {
+      const v = cats[c];
+      const rate = Math.round((v.total - v.wrong) / v.total * 100);
+      html2 += '<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px">' +
+        "<span>" + escapeHtml(c) + "</span>" +
+        '<span><b style="color:' + (rate >= 80 ? "var(--ok)" : rate >= 60 ? "var(--warn)" : "var(--no)") + '">' +
+        rate + "%</b> <span class='small'>（错 " + v.wrong + "/" + v.total + "）</span></span></div>";
+    });
+    html2 += "</div>";
+  }
+
+  // 考试记录
+  if (S.history && S.history.length) {
+    html2 += '<div class="card mt"><h3>考试记录</h3>';
+    S.history.slice(0, 10).forEach(h => {
+      const d = new Date(h.time);
+      const rate = h.total ? Math.round(h.right / h.total * 100) : 0;
+      html2 += '<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px">' +
+        "<span>" + (d.getMonth() + 1) + "/" + d.getDate() + " " +
+        String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") + "</span>" +
+        '<span><b style="color:' + (rate >= 80 ? "var(--ok)" : rate >= 60 ? "var(--warn)" : "var(--no)") + '">' +
+        rate + "%</b> (" + h.right + "/" + h.total + ")</span></div>";
+    });
+    html2 += "</div>";
+  }
+
+  // 数据管理
+  html2 += '<div class="card mt"><h3>数据</h3>' +
+    '<p class="small mb">所有进度存在本机浏览器。换手机或清缓存会丢失，建议定期导出备份。</p>' +
+    '<div class="btnrow">' +
+    '<button class="btn gray" onclick="exportData()">导出备份</button>' +
+    '<button class="btn gray" onclick="importData()">导入备份</button>' +
+    "</div></div>";
+
+  body.innerHTML = html + html2;
+}
+
+function makeEl(html) { const d = document.createElement("div"); d.innerHTML = html; return d; }
+
+/* ============================================================ 数据导出/导入 */
+function exportData() {
+  const blob = new Blob([JSON.stringify(S, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const d = new Date();
+  const stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") +
+    String(d.getDate()).padStart(2, "0");
+  a.href = url;
+  a.download = "刷题进度_" + stamp + ".json";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  toast("已导出");
+}
+
+function importData() {
+  const inp = document.createElement("input");
+  inp.type = "file";
+  inp.accept = ".json,application/json";
+  inp.onchange = () => {
+    const f = inp.files && inp.files[0];
+    if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try {
+        const obj = JSON.parse(rd.result);
+        if (!obj || typeof obj !== "object" || !obj.stats) throw new Error("格式不对");
+        if (!confirm("导入会覆盖当前进度，确定？")) return;
+        S = obj;
+        S.wrongBook = S.wrongBook || {};
+        S.history = S.history || [];
+        saveState();
+        renderHome();
+        toast("导入成功");
+      } catch (e) {
+        toast("导入失败：" + e.message, 2600);
+      }
+    };
+    rd.readAsText(f, "utf-8");
+  };
+  inp.click();
+}
+
+/* ============================================================ 工具 */
+function escapeHtml(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+/* ============================================================ 启动 */
+(function boot() {
+  S = loadState();
+  loadBank()
+    .then(meta => {
+      renderHome();
+      if (meta && meta.note) console.log("题库说明：" + meta.note);
+    })
+    .catch(err => {
+      document.body.innerHTML =
+        '<div style="padding:40px 20px;font-size:15px;line-height:2">' +
+        "<h2>加载失败</h2><p>" + escapeHtml(err.message) + "</p>" +
+        "<p style='color:#888;font-size:13px'>请确认 questions.json 和 index.html 在同一目录，" +
+        "且是通过 http:// 打开而不是双击文件。</p></div>";
+    });
+})();
+</script>
+</body>
+</html>
