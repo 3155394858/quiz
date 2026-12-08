@@ -256,7 +256,10 @@ body{
 
       <!-- 练习模式按钮 -->
       <div id="pracActions" style="display:none">
-        <button class="btn pri" onclick="nextQuestion()">下一题</button>
+        <div class="btnrow">
+          <button class="btn gray" id="pracPrevBtn" onclick="prevQuestion()">上一题</button>
+          <button class="btn pri" id="pracNextBtn" onclick="nextQuestion()">下一题</button>
+        </div>
       </div>
 
       <!-- 考试模式按钮 -->
@@ -757,9 +760,14 @@ function renderQuestion() {
   if (Q.mode === "practice") {
     $("pracProg").textContent = "第 " + (Q.idx + 1) + " / " + Q.list.length + " 题";
     $("pracScore").textContent = "✓ " + Q.right + "　✗ " + Q.wrong;
-    // 未判定时不显示「下一题」——否则它会和「确认作答」挤在一起，
-    // 让人以为两个按钮重叠了。判定之后才出现「下一题」。
+    // 未判定时不显示按钮组（避免和「确认作答」挤在一起）；判定后才出现，可来回翻
     $("pracActions").style.display = judged ? "" : "none";
+    // 第一题时「上一题」禁用
+    const pb = $("pracPrevBtn");
+    if (pb) {
+      pb.disabled = Q.idx === 0;
+      pb.style.opacity = Q.idx === 0 ? "0.4" : "";
+    }
   } else {
     updateExamUI();
   }
@@ -852,9 +860,14 @@ function nextQuestion() {
 }
 
 function prevQuestion() {
-  if (Q.mode !== "exam") return;
-  if (Q.idx > 0) { Q.idx--; renderQuestion(); }
-  else toast("已经是第一题");
+  if (!Q) return;
+  if (Q.mode !== "exam" && Q.mode !== "practice") return;
+  if (Q.idx > 0) {
+    Q.idx--;
+    renderQuestion();
+  } else {
+    toast("已经是第一题");
+  }
 }
 
 function finishPractice() {
