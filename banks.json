@@ -18,6 +18,12 @@
       "name": "20261204-1",
       "file": "bank-20261204-1.json",
       "desc": "物理化学 · 气体性质 · 热力学 · 胶体"
+    },
+    {
+      "id": "correct-answers",
+      "name": "正确答案题库",
+      "file": "bank-correct-answers.json",
+      "desc": "流体输送 · 非均相分离 · 多选"
     }
   ]
 }

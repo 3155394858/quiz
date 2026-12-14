@@ -1,0 +1,7697 @@
+{
+ "meta": {
+  "title": "正确答案题库",
+  "version": "1.0",
+  "total": 442,
+  "categories": [
+   "流体输送",
+   "非均相分离",
+   "流体流动",
+   "流体输送机械"
+  ],
+  "note": "第四套题库：流体输送（单选 213 道、判断 117 道）、非均相分离（单选 54 道、判断 37 道）、多项选择 21 道；其中 421 道原始文件未附解析，多选 21 道带简要解析。"
+ },
+ "questions": [
+  {
+   "id": "LC01",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "某设备进、出口测压仪表中的读数分别为pl(表压)=1200mmHg (1mmHg=133.322Pa)和p2(真空度)=700mmHg，当地大气压为750 mmHg，则两处的绝对压力差为（　）mmHg。",
+   "options": [
+    "500",
+    "1250",
+    "1150",
+    "1900"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC02",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "用“φ外径mm×壁厚mm”来表示规格的是（　）",
+   "options": [
+    "铸铁管",
+    "钢管",
+    "铅管",
+    "水泥管"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC03",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "密度为l000kg／m3的流体，在φ108×4的管内流动，流速为2m／s，流体的黏度为lCP(1CP=0.001Pa·s)，其Re为（　）",
+   "options": [
+    "105",
+    "2×107",
+    "2×106",
+    "2×105"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC04",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵的轴功率N和流量Q的关系为（　）",
+   "options": [
+    "Q增大，N增大",
+    "Q增大，N先增大后减小",
+    "Q增大，N减小",
+    "Q增大，N先减小后增大"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC05",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵铭牌上标明的扬程是（　）",
+   "options": [
+    "功率最大时的扬程",
+    "最大流量时的扬程",
+    "泵的最大量程",
+    "效率最高时的扬程"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC06",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心通风机铭牌上的标明风压是100mmH2O意思是（　）",
+   "options": [
+    "输任何条件的气体介质的全风压都达到l00mmH2O",
+    "输送空气时不论流量的多少，全风压都可达到100mmH2O",
+    "输送任何气体介质当效率最高时，全风压为l00mmH2O",
+    "输送20℃，l01325Pa、的空气，在效率最高时全风压为l00mmH2O"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC07",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "压强表上的读数表示被测流体的绝对压强比大气压强高出的数值，称为（　）",
+   "options": [
+    "真空度",
+    "表压强",
+    "相对压强",
+    "附加压强"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC08",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "流体由l-1截面流入2-2截面的条件是（　）",
+   "options": [
+    "gzl+p1／ρ=gz2+p2／ρ",
+    "gzl+p1／ρ>gz2+p2／ρ",
+    "gzl+p1／ρ<gz2+p2／ρ",
+    "以上都不是"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC09",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "泵将液体由低处送到高处的高度差叫做泵的（　）",
+   "options": [
+    "安装高度",
+    "扬程",
+    "吸上高度",
+    "升扬高度"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC10",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "当流量、管长和管子的摩擦系数等不变时，管路阻力近似地与管径的（　）次方成反比",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC11",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "输送表压为0.5MPa流量为l80m3／h的饱和水蒸气应选用 （　）",
+   "options": [
+    "Dg80的黑铁管",
+    "Dg80的无缝钢管",
+    "Dg40的黑铁管",
+    "Dg40的无缝钢管"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC12",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "符合化工管路的布置原则的是（　）",
+   "options": [
+    "各种管线成列平行，尽量走直线",
+    "平行管路垂直排列时，冷的在上，热的在下",
+    "并列管路上的管件和阀门应集中安装",
+    "一般采用暗线安装"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC13",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵中Y型泵为（　）",
+   "options": [
+    "单级单吸清水泵",
+    "多级清水泵",
+    "耐腐蚀泵",
+    "油泵"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC14",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵的轴功率是（　）",
+   "options": [
+    "在流量为零时最大",
+    "在压头最大时最大",
+    "在流量为零时最小",
+    "在工作点处为最小"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC15",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵汽蚀余量Δh与流量Q的关系为 （　）",
+   "options": [
+    "Q增大Δh增大",
+    "Q增大Δh减小",
+    "Q增大Δh不变",
+    "Q增大Δh先增大后减小"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC16",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵的工作点是指（　）",
+   "options": [
+    "与泵最高效率时对应的点",
+    "由泵的特性曲线所决定的点",
+    "由管路特性曲线所决定的点",
+    "泵的特性曲线与管路特性曲线的交点"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC17",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "在测定离心泵性能时，若将压强表装在调节阀后面，则压强表读数P2，将 （　）",
+   "options": [
+    "随流量增大而减小",
+    "随流量增大而增大",
+    "随流量增大而基本不变",
+    "随流量增大而先增大后减小"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC18",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "流体流动时的摩擦阻力损失hf所损失的是机械能中的（　）项",
+   "options": [
+    "动能",
+    "位能",
+    "静压能",
+    "总机械能"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC19",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "在完全湍流时(阻力平方区)，粗糙管的摩擦系数λ数值（　）",
+   "options": [
+    "与光滑管一样",
+    "只取决于Re",
+    "取决于相对粗糙度",
+    "与粗糙度无关"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC20",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "某塔高30m，进行水压试验时，离塔底l0m高处的压力表的读数为500kPa，(塔外大气压强为100kPa)。那么塔顶处水的压强（　）",
+   "options": [
+    "403.8kPa",
+    "698.1kPa",
+    "600kPa",
+    "无法确定"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC21",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "单级单吸式离心清水泵，系列代号为（　）",
+   "options": [
+    "IS",
+    "D",
+    "Sh",
+    "S"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC22",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "液体密度与20oC、的清水差别较大时，泵的特性曲线将发生变化，应加以修正的是（　）",
+   "options": [
+    "流量",
+    "效率",
+    "扬程",
+    "轴功率"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC23",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵性能曲线中的扬程流量线是在（　）一定的情况下测定的",
+   "options": [
+    "效率一定",
+    "功率一定",
+    "转速一定",
+    "管路布置一定"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC24",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "流体运动时，能量损失的根本原因是由于流体存在着（　）",
+   "options": [
+    "压力",
+    "动能",
+    "湍流",
+    "黏性"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC25",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "一定流量的水在圆形直管内呈层流流动，若将管内径增加一倍，产生的流动阻力将为原来的（　）",
+   "options": [
+    "1/2",
+    "1/4",
+    "1/8",
+    "1/32"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC26",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "下列几种叶轮中，（　）叶轮效率最高",
+   "options": [
+    "开式",
+    "半开式",
+    "闭式",
+    "桨式"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC27",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵的工作原理是利用叶轮高速运转产生的（　）",
+   "options": [
+    "向心力",
+    "重力",
+    "离心力",
+    "拉力"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC28",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "在内径一定的圆管中稳定流动，若水的质量流量一定，当水温度升高时，Re将（　）",
+   "options": [
+    "增大",
+    "减小",
+    "不变",
+    "不确定"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC29",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "一水平放置的异径管，流体从小管流向大管，有一U形压差计，一端A与小径管相连，另一端B与大径管相连，问差压计读数R的大小反映（　）",
+   "options": [
+    "A，B两截面间压差值",
+    "A，B两截面间流动压降损失",
+    "A，B两截面问动压头的变化",
+    "突然扩大或突然缩小流动损失"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC30",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "工程上，常以（　）流体为基准，计量流体的位能、动能和静压能，分别称为位压头、动压头和静压头",
+   "options": [
+    "1kg",
+    "1N",
+    "1mol",
+    "1kmol"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC31",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "液体的液封高度的确定是根据（　）",
+   "options": [
+    "连续性方程",
+    "物料衡算式",
+    "静力学方程",
+    "牛顿黏性定律"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC32",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵送液体的黏度越大，则有 （　）",
+   "options": [
+    "泵的扬程越大",
+    "流量越大",
+    "效率越大",
+    "轴功率越大"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC33",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "选离心泵是根据泵的（　）",
+   "options": [
+    "扬程和流量选择",
+    "轴功率和流量选择",
+    "扬程和轴功率选择",
+    "转速和轴功率选择"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC34",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "齿轮泵的工作原理是（　）",
+   "options": [
+    "利用离心力的作用输送流体",
+    "依靠重力作用输送流体",
+    "依靠另外一种流体的能量输送流体",
+    "利用工作室容积的变化输送流体"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC35",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "计量泵的工作原理是（　）",
+   "options": [
+    "利用离心力的作用输送流体",
+    "依靠重力作用输送流体",
+    "依靠另外一种流体的能量输送流体",
+    "利用工作室容积的变化输送流体"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC36",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "泵的吸液高度是有极限的，而且与当地大气压和液体的（　）有关",
+   "options": [
+    "质量",
+    "密度",
+    "体积",
+    "流量"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC37",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "气体在管径不同的管道内稳定流动时，它的（　）不变",
+   "options": [
+    "流量",
+    "质量流量",
+    "体积流量",
+    "质量流量和体积流量"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC38",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "流体在变径管中作稳定流动，在管径缩小的地方其静压能将（　）",
+   "options": [
+    "减小",
+    "增加",
+    "不变",
+    "以上答案都不对"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC39",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "当地大气压为745mmHg测得一容器内的绝对压强为350mmHg，则真空度为（　）",
+   "options": [
+    "350mmHg",
+    "395mmHg",
+    "410mmHg",
+    "1085mmHg"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC40",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "测流体流量时，随流量增加孔板流量计两侧压差值将（　）",
+   "options": [
+    "减少",
+    "增加",
+    "不变",
+    "以上答案都不对"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC41",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "在静止的连通的同一种连续流体内，任意一点的压强增大时，其他各点的压强则（　）",
+   "options": [
+    "相应增大",
+    "减小",
+    "不变",
+    "不一定"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC42",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "流体在圆形直管内做滞流流动时，其管中心最大流速u与平均流速uC、的关系为（　）",
+   "options": [
+    "uC=0.5u",
+    "u=0.5uC",
+    "u=2uC",
+    "u=3uC"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC43",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "用阻力系数法计算局部阻力时出口阻力系数为（　）",
+   "options": [
+    "1",
+    "0.5",
+    "0.1",
+    "0"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC44",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "下列单位换算不正确的一项是（　）",
+   "options": [
+    "1atm=1.033kgf /m2",
+    "1atm=760mmHg",
+    "1at=735.6mmHg",
+    "1at=10.33m H2O"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC45",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "通过计算得出管道的直径为50mm，该选用下列哪种标准管（　）",
+   "options": [
+    "Φ60×3.5mm",
+    "Φ75.50×3.75mm",
+    "Φ114×4mm",
+    "Φ48×3.5mm"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC46",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "经计算某泵的扬程是30m，流量10m3/h，选择下列某泵最合适（　）",
+   "options": [
+    "扬程32m，流量12.5m3/h",
+    "扬程35m，流量7.5m3/h",
+    "扬程24m，流量15m3/h",
+    "扬程35m，流量15m3/h"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC47",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "气体的黏度随温度升高…….（　）",
+   "options": [
+    "增大",
+    "减小",
+    "不变",
+    "略有改变"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC48",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "光滑管的摩擦因数λ………….（　）",
+   "options": [
+    "仅与Re有关",
+    "只与ε/D、有关",
+    "与Re和ε/D、有关",
+    "与Re和ε/D、无关"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC49",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "下列选项中不是流体的一项为（　）",
+   "options": [
+    "液态水",
+    "空气",
+    "CO2气体",
+    "钢铁"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC50",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "应用流体静力学方程式可以（　）",
+   "options": [
+    "测定压强、测定液面",
+    "测定流量、测定液面",
+    "测定流速、确定液封高度"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC51",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵的特性曲线有（　）条",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC52",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "流体在圆形管道中流动时，连续性方程可写为（　）",
+   "options": [
+    "u2/u1=D1/D2",
+    "u2/u1=(D1/D2)2",
+    "u2/u1=(D2/D1)2",
+    "u2/u1= D2/D1"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC53",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵原来输送水时的流量为qV，现改用输送密度为水的1.2倍的水溶液，其它物理性质可视为与水相同，管路状况不变，流量（　）",
+   "options": [
+    "增大",
+    "减小",
+    "不变",
+    "无法确定"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC54",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "泵壳的作用是（　）",
+   "options": [
+    "汇集能量",
+    "汇集液体",
+    "汇集热量",
+    "将位能转化为动能"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC55",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵的流量称为（　）",
+   "options": [
+    "吸液能力",
+    "送液能力",
+    "漏液能力",
+    "处理液体能力"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC56",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "稳定流动是指 （　）",
+   "options": [
+    "流动参数与时间变化有关与位置无关",
+    "流动参数与时间和位置变化均无关",
+    "流动参数与时间变化无关与位置有关",
+    "流动参数与时间变化与位置变化都有关"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC57",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵的特性曲线不包括（　）",
+   "options": [
+    "流量扬程线",
+    "流量功率线",
+    "流量效率线",
+    "功率扬程线"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC58",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "影响流体压力降的主要因素是（　）",
+   "options": [
+    "温度",
+    "压力",
+    "流速",
+    "密度"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC59",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵中，F型泵为（　）",
+   "options": [
+    "单级单吸清水泵",
+    "多级清水泵",
+    "耐腐蚀泵",
+    "油泵"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC60",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "在压力单位“m水柱”中，水的温度状态应指（　）",
+   "options": [
+    "0℃",
+    "4℃",
+    "20℃",
+    "25℃"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC61",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "以2 m／s的流速从内径为50mm的管中稳定地流入内径为100mm的管中，水在100mm的管中的流速为（　）m／s",
+   "options": [
+    "4",
+    "2",
+    "1",
+    "0.5"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC62",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "某气体在等径的管路中作稳定的等温流动，进口压力比出口压力大，则进口气体的平均流速（　）出口处的平均流速",
+   "options": [
+    "大于",
+    "等于",
+    "小于",
+    "不能确定"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC63",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "转子流量计的设计原理是依据 （　）",
+   "options": [
+    "流动的速度",
+    "液体对转子的浮力",
+    "流动时在转子的上、下端产生了压强差",
+    "流体的密度"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC64",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵的扬程是指（　）",
+   "options": [
+    "液体的升扬高度",
+    "1kg液体经泵后获得的能量",
+    "1N液体经泵后获得的能量",
+    "从泵出口到管路出口间的垂直高度，即压出高度"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC65",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵效率随流量的变化情况是（　）",
+   "options": [
+    "Q增大，η增大",
+    "Q增大，η先增大后减小",
+    "Q增大，η减小",
+    "Q增大，η先减小后增大"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC66",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "在中低压化工设备和管道中，常用法兰的密封面结构有平面、凹凸面和榫槽面三种形式，其适用压力由高到低的排列顺序为（　）",
+   "options": [
+    "平面、凹凸面、榫槽面",
+    "凹凸面、平面、榫槽面",
+    "榫槽面、凹凸面、平面",
+    "平面、榫槽面、凹凸面"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC67",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "密度为850kg/m3的液体以5m3/h的流量流过输送管，其质量流量为（　）",
+   "options": [
+    "170kg/h",
+    "1700kg/h",
+    "425kg/h",
+    "4250kg/h"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC68",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "定态流动系统中，水从粗管流入细管。若细管流速是粗管的4倍，则粗管内径是细管的（　）倍",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC69",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "下列不属于离心泵的主要构件是 （　）",
+   "options": [
+    "叶轮",
+    "泵壳",
+    "轴封装置",
+    "泵轴"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC70",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "进行离心泵特性曲线测定实验，泵出口处的压力表读数随阀门开大而（　）",
+   "options": [
+    "增大",
+    "减小",
+    "先大后小",
+    "无规律变化"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC71",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "流体阻力的外部表现是（　）",
+   "options": [
+    "流速降低",
+    "流量降低",
+    "压强降低",
+    "压强增大"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC72",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "层流流动时不影响阻力大小的参数是（　）",
+   "options": [
+    "管径",
+    "管长",
+    "管壁粗糙度",
+    "流速"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC73",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "流体运动时，能量损失的根本原因是由于流体存在着 （　）。",
+   "options": [
+    "压力",
+    "动能",
+    "湍流",
+    "黏性"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC74",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "响流体压力降的主要因素是（　）。",
+   "options": [
+    "温度",
+    "压力",
+    "流速",
+    "密度"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC75",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "液体通过离心泵后其获得的能量最终形式是  （　）",
+   "options": [
+    "速度",
+    "压力",
+    "内能",
+    "位能"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC76",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "升高温度时，液体的黏度将（　），而气体的黏度将减小。",
+   "options": [
+    "增大",
+    "不变",
+    "减小",
+    "无法判断"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC77",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "层流内层的厚度随雷诺数的增加而（　）。",
+   "options": [
+    "减小",
+    "不变",
+    "增加",
+    "不能确定"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC78",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "液体的流量一定时，流道截面积减小，液体的压强将（　）。",
+   "options": [
+    "减小",
+    "不变",
+    "增加",
+    "不能确定"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC79",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵在一定管路系统下工作，压头与被输送液体的密度无关的条件是：（　）",
+   "options": [
+    "Z2-Z1=0",
+    "Σhf=0",
+    "（U22/2）-（U12/2）=0",
+    "P2-P1=0"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC80",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵汽蚀余量Δh随流量Q的增大，汽蚀余量Δh　（　）。",
+   "options": [
+    "增大",
+    "减小",
+    "不变",
+    "先增大，后减小"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC81",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "液体的密度随温度的升高而（　）。",
+   "options": [
+    "增大",
+    "减小",
+    "不变",
+    "不一定"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC82",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "某液体在内径为D0的水平管路中稳定流动，其平均流速为u0，当它以相同的体积流量通过等长的内径为D2(D2=D0/2)的管子时，若流体为层流，则压降ΔP为原来的（　）倍。",
+   "options": [
+    "4",
+    "8",
+    "16",
+    "32"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC83",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "水在内径一定的圆管中稳定流动，若水的质量流量保持恒定，当水温升高时，Re值将（　）",
+   "options": [
+    "变大",
+    "变小",
+    "不变",
+    "不确定"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC84",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "8B29离心泵（　）",
+   "options": [
+    "流量为29m3/h，效率最高时扬程为8m",
+    "效率最高时扬程为29m，流量为8 m3/h",
+    "泵吸入口直径为8cm，效率最高时扬程约为29m \\",
+    "泵吸入口直径为200mm，效率最高时扬程约为29m"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC85",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "在稳定流动系统中，液体流速与管径的关系（　） 。",
+   "options": [
+    "成正比",
+    "与管径平方成正比",
+    "与管径平方成反比",
+    "无一定关系"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC86",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "当离心泵输送的液体沸点低于水的沸点时，则泵的安装高度应（　）。",
+   "options": [
+    "加大",
+    "减小",
+    "不变",
+    "无法确定"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC87",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "水在园形直管中作完全湍流时，当输送量、管长和管子的摩擦系数不变，仅将其管径缩小一半，则流阻变为原来的（　）倍。",
+   "options": [
+    "16",
+    "32",
+    "不变",
+    "64"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC88",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "有一段由大管和小管串联的管路,管内液体作连续稳定的流动.大管内径为D、，而小管内径为D、/2大管内流速为u,则小管内液体的流速为（　）。",
+   "options": [
+    "u",
+    "2u",
+    "4u"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC89",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "稳定流动是指流体在流动系统中，任一截面上流体的流速、压强、密度等与流动有关的物理量（　）。",
+   "options": [
+    "仅随位置变，不随时间变",
+    "仅随时间变、不随位置变",
+    "既不随时间变，也不随位置变"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC90",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "某设备压力表示值为0.8 MPa，则此设备内的绝对压力是（　）。(注：当地大气压为100KPa)",
+   "options": [
+    "0.8 MPa",
+    "0.9 MPa",
+    "0.7 MPa",
+    "1atm"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC91",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "流体所具有的机械能不包括（　）。",
+   "options": [
+    "位能",
+    "动能",
+    "静压能",
+    "内能"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC92",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "当圆形直管内流体的Re值为45600时，其流动型态属（　）。",
+   "options": [
+    "层流",
+    "湍流",
+    "过渡状态",
+    "无法判断"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC93",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "孔板流量计是（　）式流量计。",
+   "options": [
+    "恒截面、变压差",
+    "恒压差、变截面",
+    "变截面、变压差",
+    "变压差、恒截面"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC94",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "泵将液体由低处送到高处的高度差叫做泵的（　）。",
+   "options": [
+    "安装高度",
+    "扬程",
+    "吸上高度",
+    "升扬高度"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC95",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "层流与湍流的本质区别是（　）。",
+   "options": [
+    "湍流流速＞层流流速",
+    "流道截面大的为湍流，截面小的为层流",
+    "层流的雷诺数＜湍流的雷诺数",
+    "层流无径向脉动，而湍流有径向脉动。"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC96",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "气体在水平等径直管内等温流动时，其平均流速（　）。",
+   "options": [
+    "不变",
+    "增大",
+    "减小",
+    "不能确定"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC97",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "下列操作不属于单元操作的有 （　）。",
+   "options": [
+    "合成氨反应",
+    "乙醇的提浓",
+    "纸张的干燥",
+    "原油的输送"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC98",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "当流量V保持不变时，将管道内径缩小一半，则Re是原来的（　）。",
+   "options": [
+    "1/2倍",
+    "2倍",
+    "4倍",
+    "8倍"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC99",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "压力表上显示的压力，即为被测流体的（　）",
+   "options": [
+    "绝对压",
+    "表压",
+    "真空度",
+    "压强"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC100",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "为提高 U 形压差计的灵敏度较高，在选择指示液时，应使指示液和被测流体的密度差（ρ指 - ρ）的值（　）",
+   "options": [
+    "偏大",
+    "偏小",
+    "越大越好",
+    "无法判断"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC101",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "水在一条等径垂直管内作向下定态连续流动时,其流速（　）",
+   "options": [
+    "会越流越快",
+    "会越流越慢",
+    "不变",
+    "无法判断"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC102",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "水由敞口恒液位的高位槽通过一 管道流向压力恒定的反应器，当管道上的阀门开度减小后，管道总阻力损失（　）",
+   "options": [
+    "增大",
+    "减小",
+    "不变",
+    "不能判断"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC103",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "用皮托管来测量气体流速时，其测出来的流速是指（　）",
+   "options": [
+    "气体的平均流速",
+    "气体的最大流速",
+    "皮托管头部所处位置上气体的点速度",
+    "无法判断"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC104",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵输送介质密度改变,随着变化的参数是（　）。",
+   "options": [
+    "流量",
+    "扬程",
+    "轴功率"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC105",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "流体在图示的管路中稳定流动，AB与CD的管径管材、管长均相同，试判断：静压强差△PAB（　）△PCD。",
+   "options": [
+    "大于",
+    "等于",
+    "小于",
+    "以上答案都不正确"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC106",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "如左图安装的压差计，当拷克缓慢打开时，压差计中的汞面将（　）。",
+   "options": [
+    "左低右高",
+    "等高",
+    "左高右低",
+    "无法确定"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC107",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "确定设备相对位置高度的是（　）。",
+   "options": [
+    "静力学方程式",
+    "连续性方程式",
+    "柏努利方程式",
+    "阻力计算式"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC108",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "下列说法正确的是（　）。",
+   "options": [
+    "泵只能在工作点下工作",
+    "泵的设计点即泵在指定管路上的工作点",
+    "管路的扬程和流量取决于泵的扬程和流量",
+    "改变离心泵工作点的常用方法是改变转速。"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC109",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "流体流动时的摩擦阻力损失hf所损失的是机械能中的（　）项。",
+   "options": [
+    "动能",
+    "位能",
+    "静压能",
+    "总机械能。"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC110",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "水在内径一定的圆管中稳定流动，若水的的质量流量一定，当水温度升高时，Re将（　）。",
+   "options": [
+    "增大",
+    "减小",
+    "不变",
+    "不确定。"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC111",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "在同等条件下，泵效率有可能最高的是以下（　）。",
+   "options": [
+    "离心泵",
+    "往复泵",
+    "转子泵",
+    "旋涡泵"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC112",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵性能的标定条件是：（　）",
+   "options": [
+    "0℃,101.3KPa的空气",
+    "20℃,101.3KPa的空气",
+    "0℃,101.3KPa的清水",
+    "20℃,101.3KPa的清水"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC113",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "每秒钟泵对（　）所作的功，称为有效功率。",
+   "options": [
+    "泵轴",
+    "输送液体",
+    "泵壳",
+    "叶轮"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC114",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "单位质量的流体所具有的（　）称为流体的比容。",
+   "options": [
+    "黏度",
+    "体积",
+    "位能",
+    "动能"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC115",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "在静止流体内部判断压强相等的必要条件（　）",
+   "options": [
+    "同一种流体内部",
+    "连通着的两种流体",
+    "同一种连续流体",
+    "同一水平面上，同一种连续流体"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC116",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "实际流体的柏努利方程不可以直接求取项目是 （　）。",
+   "options": [
+    "动能差",
+    "静压能差",
+    "总阻力",
+    "外加功"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC117",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "机械密封与填料密封相比（　）的功率消耗较大。",
+   "options": [
+    "机械密封",
+    "填料密封",
+    "差不多"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC118",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "喷射泵是利用流体流动时的（　）的原理来工作的。",
+   "options": [
+    "静压能转化为动能",
+    "动能转化为静压能",
+    "热能转化为静压能"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC119",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "测量液体的流量，孔板流量计取压口应放在（　）。",
+   "options": [
+    "上部",
+    "下部",
+    "中部"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC120",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵工作时，流量稳定，那么它的扬程与管路所需的有效压头相比应该（　）。",
+   "options": [
+    "大于管路所需有效压头",
+    "一样",
+    "小于管路所需有效压头"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC121",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "安全阀应铅直地安装在（　）",
+   "options": [
+    "容器的高压进口管道上",
+    "管道接头前",
+    "容器与管道之间",
+    "气相界面位置上"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC122",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "安装在管路中的阀门（　）",
+   "options": [
+    "需考虑流体方向",
+    "不必考虑流体方向",
+    "不必考虑操作时的方便",
+    "不必考虑维修时的方便"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC123",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "泵若需自配电机，为防止电机超负荷，常按实际工作的（　）计算轴功率N，取（1.1-1.2）N作为选电机的依据。",
+   "options": [
+    "最大扬程",
+    "最小扬程",
+    "最大流量",
+    "最小流量"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC124",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "采用出口阀门调节离心泵流量时，开大出口阀门扬程（　）",
+   "options": [
+    "增大",
+    "不变",
+    "减小",
+    "先增大后减小"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC125",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "产生离心泵启动后不进水的原因是（　）。",
+   "options": [
+    "吸入管浸入深度不够",
+    "填料压得过紧",
+    "泵内发生汽蚀现象",
+    "轴承润滑不良"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC126",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "常拆的小管径管路通常用（　）连接",
+   "options": [
+    "螺纹",
+    "法兰",
+    "承插式",
+    "焊接"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC127",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "齿轮泵的流量调节可采用（　）",
+   "options": [
+    "进口阀",
+    "出口阀",
+    "旁路阀",
+    "都可以"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC128",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "喘振是（　）时，所出现的一种不稳定工作状态",
+   "options": [
+    "实际流量大于性能曲线所表明的最小流量",
+    "实际流量大于性能曲线所表明的最大流量",
+    "实际流量小于性能曲线所表明的最小流量",
+    "实际流量小于性能曲线所表明的最大流量"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC129",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "单级离心泵采取（　）平衡轴向力",
+   "options": [
+    "平衡鼓",
+    "叶轮对称布置",
+    "平衡孔",
+    "平衡盘"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC130",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "当两个同规格的离心泵串联使用时，只能说（　）",
+   "options": [
+    "串联泵较单台泵实际的扬程增大一倍",
+    "串联泵的工作点处较单台泵的工作点处扬程增大一倍",
+    "当流量相同时，串联泵特性曲线上的扬程是单台泵特性曲线上的扬程的两倍",
+    "在管路中操作的串联泵，流量与单台泵操作时相同，但扬程增大两倍"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC131",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "当两台规格相同的离心泵并联时，只能说（　）",
+   "options": [
+    "在新的工作点处较原工作点处的流量增大一倍",
+    "当扬程相同时，并联泵特性曲线上的流量是单台泵特性曲线上流量的两倍",
+    "在管路中操作的并联泵较单台泵流量增大一倍",
+    "在管路中操作的并联泵扬程与单台泵操作时相同，但流量增大两倍"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC132",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "对离心泵错误的安装或操作方法是（　）",
+   "options": [
+    "吸入管直径大于泵的吸入口直径",
+    "启动前先向泵内灌满液体",
+    "启动时先将出口阀关闭",
+    "停车时先停电机，再关闭出口阀"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC133",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "对于往复泵，下列说法错误的是（　）",
+   "options": [
+    "有自吸作用，安装高度没有限制",
+    "实际流量只与单位时间内活塞扫过的面积有关",
+    "理论上扬程与流量无关，可以达到无限大",
+    "启动前必须先用液体灌满泵体，并将出口阀门关闭"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC134",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "多级离心泵比单级离心泵（　）",
+   "options": [
+    "流量大",
+    "流量小",
+    "扬程高",
+    "扬程低"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC135",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "关闭出口阀启动离心泵的原因是（　）",
+   "options": [
+    "轴功率最大",
+    "能量损失最小",
+    "启动电流最小",
+    "处于高效区"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC136",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "关小离心泵的出口阀，吸入口处的压力如何变化（　）",
+   "options": [
+    "增大",
+    "减小",
+    "不变",
+    "不能确定"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC137",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "管件中连接管路支管的部件称为（　）",
+   "options": [
+    "弯头",
+    "三通或四通",
+    "丝堵",
+    "活接头"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC138",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "化工管路中，对于要求强度高、密封性能好、能拆卸的管路，通常采用（　）。",
+   "options": [
+    "法兰连接",
+    "承插连接",
+    "焊接",
+    "螺纹连接"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC139",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "化工过程中常用到下列类型泵：A.离心泵　　B.往复泵　　C.齿轮泵　　D.螺杆泵。其中属于正位移泵的是（　）。",
+   "options": [
+    "A,B,C",
+    "B,C,D",
+    "A,D",
+    "A"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC140",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "化工生产中在一定温度下的有腐蚀性液体的输送中，主要用不锈钢管、（　）管等。",
+   "options": [
+    "塑料",
+    "石墨",
+    "碳钢",
+    "玻璃"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC141",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "将含晶体10％的悬浊液送往料槽宜选用（　）",
+   "options": [
+    "离心泵",
+    "往复泵",
+    "齿轮泵",
+    "喷射泵"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC142",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "经过标定的孔板流量计，使用较长一段时间后，孔板的孔径通常会有所增大。对此，甲认为：该孔板流量计的流量值将比实际流量值低。乙认为：孔板流量计使用长时间后量程将扩大，甲、乙看法有道理的是（　）",
+   "options": [
+    "甲、乙均有理",
+    "甲、乙均无理",
+    "甲有理",
+    "乙有理"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC143",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵操作中，能导致泵出口压力过高的原因是（　）",
+   "options": [
+    "润滑油不足",
+    "密封损坏",
+    "排出管路堵塞",
+    "冷却水不足"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC144",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵抽空、无流量，其发生的原因可能有：①启动时泵内未灌满液体；②吸入管路堵塞或仪表漏气；③吸入容器内液面过低；④泵轴反向转动；⑤泵内漏进气体；⑥底阀漏液。你认为可能的是（　）",
+   "options": [
+    "①③⑤",
+    "②④⑥",
+    "全都不是",
+    "全都是"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC145",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵的安装高度有一定限制的原因主要是（　）",
+   "options": [
+    "防止产生“气缚”现象",
+    "防止产生汽蚀",
+    "受泵的扬程的限制",
+    "受泵的功率的限制"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC146",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵的泵壳的作用是（　）",
+   "options": [
+    "避免气缚现象",
+    "避免气蚀现象",
+    "灌泵",
+    "汇集和导液的通道、能量转换装置"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC147",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵的调节阀（　）",
+   "options": [
+    "只能安装在进口管路上",
+    "只能安装在出口管路上",
+    "安装在进口管路或出口管路上均可",
+    "只能安装在旁路上"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC148",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵的调节阀开大时，（　）",
+   "options": [
+    "吸入管路阻力损失不变",
+    "泵出口的压力减小",
+    "泵入口的真空度减小",
+    "泵工作点的扬程升高"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC149",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵的实际安装高度（　）允许安装高度，就可防止汽蚀现象发生",
+   "options": [
+    "大于",
+    "小于",
+    "等于",
+    "近似于"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC150",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵的扬程随着流量的增加而（　）",
+   "options": [
+    "增加",
+    "减小",
+    "不变",
+    "无规律性"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC151",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵发生气蚀可能是由于（　）。",
+   "options": [
+    "离心泵未排净泵内气体",
+    "离心泵实际安装高度超过最大允许安装高度。",
+    "离心泵发生泄漏",
+    "所输送的液体中可能含有砂粒。"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC152",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵开动以前必须充满液体是为了防止发生（　）。",
+   "options": [
+    "气缚现象",
+    "汽蚀现象",
+    "汽化现象",
+    "气浮现象"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC153",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵内导轮的作用是（　）",
+   "options": [
+    "增加转速",
+    "改变叶轮转向",
+    "转变能量形式",
+    "密封"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC154",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵启动稳定后先打开（　）。",
+   "options": [
+    "出水阀",
+    "进水阀",
+    "旁路阀",
+    "放空阀"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC155",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵设置的进水阀应该是（　）。",
+   "options": [
+    "球阀",
+    "截止阀",
+    "隔膜阀",
+    "蝶阀"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC156",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵是依靠离心力对流体作功，其作功的部件是（　）。",
+   "options": [
+    "泵壳",
+    "泵轴",
+    "电机",
+    "叶轮"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC157",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵与往复泵的相同之处在于（　）",
+   "options": [
+    "工作原理",
+    "流量的调节方法",
+    "安装高度的限制",
+    "流量与扬程的关系"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC158",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵在启动前应（　）出口阀，旋涡泵启动前应（　）出口阀",
+   "options": [
+    "打开，打开",
+    "关闭，打开",
+    "打开，关闭",
+    "关闭，关闭"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC159",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵在液面之下，启动后不出水的原因可能是（　）",
+   "options": [
+    "吸人管阀卡",
+    "填料压得过紧",
+    "泵内发生汽蚀现象",
+    "轴承润滑不良"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC160",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵在正常运转时，其扬程与升扬高度的大小比较是（　）",
+   "options": [
+    "扬程>升扬高度",
+    "扬程=升扬高度",
+    "扬程<升扬高度",
+    "不能确定"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC161",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵轴封的作用是： （　）",
+   "options": [
+    "减少高压液体漏回泵的吸入口",
+    "减少高压液体漏回吸入管",
+    "减少高压液体漏出泵外",
+    "减少高压液体漏入排出管"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC162",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵装置中（　）的滤网可以阻拦液体中的固体颗粒被吸入而堵塞管道和泵壳。",
+   "options": [
+    "吸入管路",
+    "排出管路",
+    "调节管路",
+    "分支管路"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC163",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心泵最常用的调节方法是 （　）",
+   "options": [
+    "改变吸入管路中阀门开度",
+    "改变出口管路中阀门开度",
+    "安装回流支路，改变循环量的大小",
+    "车削离心泵的叶轮"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC164",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "离心清水泵的叶轮型式应该为（　）。",
+   "options": [
+    "开式",
+    "半开式",
+    "闭式"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC165",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "流量调节，往复泵常用（　）",
+   "options": [
+    "出口阀",
+    "进口阀",
+    "旁路阀",
+    "安全阀"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC166",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "某泵在运行的时候发现有汽蚀现象应（　）",
+   "options": [
+    "停泵向泵内灌液",
+    "降低泵的安装高度",
+    "检查进口管路是否漏液",
+    "检查出口管阻力是否过大"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC167",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "某同学进行离心泵特性曲线测定实验，启动泵后，出水管不出水，泵进口处真空表指示真空度很高，他对故障原因做出了正确判断，排除了故障，你认为以下可能的原因中，哪一个是真正的原因（　）",
+   "options": [
+    "水温太高",
+    "真空表坏了",
+    "吸入管路堵塞",
+    "排除管路堵塞"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC168",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "哪种泵特别适用于输送腐蚀性强、易燃、易爆、剧毒、有放射性以及极为贵重的液体。（　）",
+   "options": [
+    "离心泵",
+    "屏蔽泵",
+    "液下泵",
+    "耐腐蚀泵"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC169",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "能用于输送含有悬浮物质流体的是（　）",
+   "options": [
+    "旋塞",
+    "截止阀",
+    "节流阀",
+    "闸阀"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC170",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "能自动间歇排除冷凝液并阻止蒸汽排出的是（　）",
+   "options": [
+    "安全阀",
+    "减压阀",
+    "止回阀",
+    "疏水阀"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC171",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "启动往复泵前其出口阀必须（　）",
+   "options": [
+    "关闭",
+    "打开",
+    "微开",
+    "无所谓"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC172",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "若被输送的流体黏度增高，则离心泵的压头（　）",
+   "options": [
+    "降低",
+    "提高",
+    "不变"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC173",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "若被输送液体的黏度增大时，离心泵的效率（　）。",
+   "options": [
+    "增大",
+    "减小",
+    "不变",
+    "不定"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC174",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "试比较离心泵下述三种流量调节方式能耗的大小：①阀门调节(节流法)；②旁路调节；③改变泵叶轮的转速或切削叶轮（　）",
+   "options": [
+    "②>①>③",
+    "①>②>③",
+    "②>③>①",
+    "①>③>②"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC175",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "低温泵的气相平衡线的作用是防止泵的（　）。",
+   "options": [
+    "汽蚀",
+    "汽缚",
+    "憋压",
+    "超温"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC176",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "输送膏状物应选用（　）",
+   "options": [
+    "离心泵",
+    "往复泵",
+    "齿轮泵",
+    "压缩机"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC177",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "输送小流量，但需高扬程的物料（如精馏塔回流液）。应选用：（　）",
+   "options": [
+    "离心泵",
+    "往复泵",
+    "齿轮泵",
+    "旋涡泵"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC178",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "通风机日常维护保养要求做到（　）。",
+   "options": [
+    "保持轴承润滑良好，温度不超过65℃",
+    "保持冷却水畅通，出水温度不超过35℃",
+    "注意风机有无杂音、振动、地脚螺栓和紧固件是否松动，保持设备清洁，零部件齐全",
+    "以上三种要求。"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC179",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "往复泵的流量调节采用（　）",
+   "options": [
+    "入口阀开度",
+    "出口阀开度",
+    "出口支路",
+    "入口支路"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC180",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "往复泵适应于（　）",
+   "options": [
+    "大流量且要求流量均匀的场合",
+    "介质腐蚀性强的场合",
+    "流量较小、压头较高的场合",
+    "投资较小的场合"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC181",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "为防止离心泵发生气缚现象，采取的措施是（　）。",
+   "options": [
+    "启泵前灌泵",
+    "降低泵的安装高度",
+    "降低被输送液体的温度",
+    "关小泵出口调节阀"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC182",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "为了防止（　）现象发生，启动离心泵时必须先关闭泵的出口阀",
+   "options": [
+    "电机烧坏",
+    "叶轮受损",
+    "气缚",
+    "汽蚀"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC183",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "下列不是用来调节离心泵流量的选项是（　）",
+   "options": [
+    "调节离心泵出口阀的开度",
+    "改变叶轮转速",
+    "改变叶轮直径",
+    "调节离心泵的旁路调节阀"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC184",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "下列阀门中，（　）不是自动作用阀。",
+   "options": [
+    "安全阀",
+    "疏水阀",
+    "闸阀",
+    "止回阀"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC185",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "下列流体输送机械中必须安装稳压装置和除热装置的是（　）",
+   "options": [
+    "离心泵",
+    "往复泵",
+    "往复压缩机",
+    "旋转泵"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC186",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "下列哪个选项是离心泵的主要部件（　）",
+   "options": [
+    "叶轮和泵壳",
+    "电机",
+    "密封环",
+    "轴封装置和轴向力平衡装置"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC187",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "下列说法正确的是（　）",
+   "options": [
+    "在离心泵的吸入管末端安装单向底阀是为了防止汽蚀",
+    "汽蚀与气缚的现象相同，发生原因不同",
+    "调节离心泵的流量可用改变出口阀门或入口阀门开度的方法来进行",
+    "允许安装高度可能比吸入液面低"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC188",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "下列说法正确的是（　）",
+   "options": [
+    "泵只能在工作点下工作",
+    "泵的设计点即泵在指定管路上的工作点",
+    "管路的扬程和流量取决于泵的扬程和流量",
+    "改变离心泵工作点的常用方法是改变转速"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC189",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "下列四种阀门，通常情况下最适合流量调节的阀门是（　）",
+   "options": [
+    "截止阀",
+    "闸阀",
+    "考克阀",
+    "蝶阀"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC190",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "下列四种流量计，哪种不属于差压式流量计的是（　）",
+   "options": [
+    "孔板流量计",
+    "喷嘴流量计",
+    "文丘里流量计",
+    "转子流量计"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC191",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "旋涡泵常用的调节方法是（　）",
+   "options": [
+    "改变吸入管路中阀门开度",
+    "改变出口管路中阀门开度",
+    "安装回流支路,改变循环量的大小",
+    "改变泵的转速"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC192",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "要切断而不需要流量调节的地方，为减小管道阻力一般选用（　）阀",
+   "options": [
+    "截止阀",
+    "针型阀",
+    "闸阀",
+    "止回阀"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC193",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "叶轮的作用是（　）",
+   "options": [
+    "传递动能",
+    "传递位能",
+    "传递静压能",
+    "传递机械能"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC194",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "一台离心泵开动不久，泵入口处的真空度正常，泵出口处的压力表也逐渐降低为零，此时离心泵完全打不出水。发生故障的原因是（　）",
+   "options": [
+    "忘了灌水",
+    "吸入管路堵塞",
+    "压出管路堵塞",
+    "吸入管路漏气"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC195",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "以下种类的泵具有自吸能力的是（　）。",
+   "options": [
+    "往复泵",
+    "漩涡泵",
+    "离心泵",
+    "齿轮泵和漩涡泵"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC196",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "用离心泵将水池的水抽吸到水塔中,若离心泵在正常操作范围内工作,开大出口阀门将导致（　）",
+   "options": [
+    "送水量增加,整个管路压头损失减少",
+    "送水量增加,整个管路压头损失增加",
+    "送水量增加,泵的轴功率不变"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC197",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "用离心泵向高压容器输送液体，现将高压容器改为常压容器，其它条件不变，则该泵输送液体流量（　），轴功率（　）。",
+   "options": [
+    "增加 、减小",
+    "增加、增加",
+    "减小 、减小",
+    "不确定、不变"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC198",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "与液体相比，输送相同质量流量的气体，气体输送机械的（　）",
+   "options": [
+    "体积较小",
+    "压头相应也更高",
+    "结构设计更简单",
+    "效率更高"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC199",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "在①离心泵、②往复泵、③旋涡泵、④齿轮泵中，能用调节出口阀开度的方法来调节流量的有（　）",
+   "options": [
+    "①②",
+    "①③",
+    "①",
+    "②④"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC200",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "在测定离心泵性能时，若将压强表装在调节阀后面，则压强表读数将随流量增大而：（　）",
+   "options": [
+    "增大",
+    "减小",
+    "基本不变",
+    "先增大，后减小"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC201",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "在使用往复泵时，发现流量不足，其产生的原因是（　）",
+   "options": [
+    "进出口滑阀不严、弹簧损坏",
+    "过滤器堵塞或缸内有气体",
+    "往复次数减少",
+    "以上三种原因"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC202",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "在维修离心水泵的叶轮时，要求叶轮的进口端和出口端的外圆，其径向跳动量一般不应超过 （　）",
+   "options": [
+    "0.02mm",
+    "0.05mm",
+    "0.08mm",
+    "0.10mm"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC203",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "在选择离心通风机时根据（　）",
+   "options": [
+    "实际风量、实际风压",
+    "标准风量、标准风压",
+    "标准风量、实际风压",
+    "实际风量、标准风压"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC204",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "在一输送系统中，改变离心泵的出口阀门开度，不会影响（　）",
+   "options": [
+    "管路特性曲线",
+    "管路所需压头",
+    "泵的特性曲线",
+    "泵的工作点"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC205",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "造成离心泵气缚原因是（　）",
+   "options": [
+    "安装高度太高",
+    "泵内流体平均密度太小",
+    "入口管路阻力太大",
+    "泵不能抽水"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC206",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "真空泵发热或真空低的原因有可能是（　）",
+   "options": [
+    "注入软水量不足",
+    "过滤尾气带水多",
+    "进气管道堵塞"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC207",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "NPSHr表示离心泵（　）。",
+   "options": [
+    "吸入口管路可给予的泵进口处超过汽化压力的富余能量",
+    "不发生汽蚀时，泵进口处需要有超过汽化压力还有的富余能量",
+    "吸入口管路进入泵进口处的最小流量"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC208",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "按照离心泵完好标准，轻石脑油返输用离心泵机械密封允许泄漏量（　）。",
+   "options": [
+    "比液化气的允许泄漏量多5滴",
+    "允许每分钟5滴",
+    "允许每分钟10滴",
+    "允许每分钟15滴"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC209",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "往复泵调节泵的流量可通过调节（　）来实现。",
+   "options": [
+    "泵入口阀的开度",
+    "泵出口阀的开度",
+    "泵旁路阀的开度",
+    "电机电流"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC210",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "往复泵启动时阀门的状态应是（　）。",
+   "options": [
+    "进口阀全开，出口阀全关",
+    "进口阀全关，出口阀全关",
+    "进口阀全开，出口阀全开",
+    "进口阀全关，出口阀全开"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC211",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "备用离心泵，要求每天盘泵,机泵盘车的要求是（　）。",
+   "options": [
+    "沿运转方向盘车360度",
+    "沿运转方向盘车180度",
+    "沿运转方向盘车720度",
+    "沿运转方向盘车二周半"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC212",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "低温离心泵其轴封形式多样，炼化行业中（　）适用范围较为广泛。",
+   "options": [
+    "填料密封",
+    "机械密封",
+    "干气密封",
+    "浮环密封"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LC213",
+   "type": "single",
+   "category": "流体输送",
+   "stem": "低温乙烯泵的泵出口最小流量止回阀在（　）打开。",
+   "options": [
+    "泵出口流量超过额定流量的25％",
+    "泵出口流量超过额定流量的10％",
+    "泵出口流量小于额定流量的25％",
+    "泵出口流量小于额定流量的10％"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ01",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "1CP等于1×10-3 Pa·s。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ02",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "泵对流体的机械能就是升举高度。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ03",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "泵在理论上的最大安装高度为10.33m。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ04",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "并联管路中各条支流管中能量损失不相等。       （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ05",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "伯努利方程说明流体在流动过程中能量的转换关系。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ06",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "测流体流量时，随流量增加孔板流量计两侧压差值将增加，若改用转子流量计，随流量增加转子两侧压差值将不变  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ07",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "层流内层影响传热、传质，其厚度越大，传热、传质的阻力越大。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ08",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "大气压等于760mmHg。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ09",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "当泵运转正常时，其扬程总是大于升扬高度。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ10",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "当流量为零时漩涡泵轴功率也为零。   （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ11",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "当流体处于雷诺准数Re为2000～4000的范围时，流体的流动形态可能为湍流或层流，要视外界条件的影响而定，这种无固定型态的流动型态称为过渡流，可见过渡流是不定常流动。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ12",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "对于同一根直管，不管是垂直或水平安装，所测得能量损失相同。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ13",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "改变离心泵出口阀的开度，可以改变泵的特性曲线。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ14",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "管内流体是湍流时所有的流体都是湍流。        （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ15",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "化工管路中的公称压力就等于工作压力。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ16",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "静止液体内部压力与其表面压力无关。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ17",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "雷诺准数Re≥4000时，一定是层流流动。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ18",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "离心泵的安装高度与被输送的液体的温度无关。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ19",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "离心泵的泵壳既是汇集叶轮抛出液体的部件，又是流体机械能的转换装置。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ20",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "离心泵的能量损失包括:容积损失、机械损失、水力损失。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ21",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "离心泵的性能曲线中的H-Q线是在功率一定的情况下测定的。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ22",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "离心泵的扬程和升扬高度相同，都是将液体送到高处的距离。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ23",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "离心泵的扬程是液体出泵和进泵的压强差换算成的液柱高度。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ24",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "离心泵的叶片采用后弯叶片时能量利用率低  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ25",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "离心泵铭牌上注明的性能参数是轴功率最大时的性能。   （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ26",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "连续性方程与管路上是否装有管件、阀门或输送设备等无关。    （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ27",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "两台相同的泵并联后，其工作点的流量是单台泵的2倍。    （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ28",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "流体的流动型号态分为层流、过渡流和湍流三种。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ29",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "流体的黏度是表示流体流动性能的一个物理量，黏度越大的流体，同样的流速下阻力损失越大。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ30",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "流体发生自流的条件是上游的能量大于下游的能量。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ31",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "流体在截面为圆形的管道中流动，当流量为定值时，流速越大，管径越小，则基建费用减少，但日常操作费用增加。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ32",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "流体在水平管内作稳定连续流动时，当流经直径小处，流速会增大；其静压强也会升高。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ33",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "流体在一管道中呈湍流流动，摩擦系数λ是雷诺准数Re的函数，当Re增大时，λ减小，故管路阻力损失也必然减小。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ34",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "流体在直管内作层流流动时，其流体阻力与流体的性质、管径、管长有关，而与管子的粗糙度无关。     （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ35",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "流体黏性是流体的固有性质之一。    （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ36",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "流体质点在管内彼此独立的互不干扰的向前运动的流动型态是湍流。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ37",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "流体阻力的大小与管长成正比与管径成反比。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ38",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "流体阻力的大小只取决于流体的黏性。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ39",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "气体的黏度随温度的升高而升高，而液体的黏度随温度的降低而升高。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ40",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "气体在一等径管中等温稳定流动，现进出口压力不同，使气体进出口处的密度发生变化，从而使进出口处气体的质量流速也不同。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ41",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "若将同一转速的同一型号离心泵分别装在一条阻力很大，一条阻力很小的管路中进行性能测量时，其测出泵的性能曲线就不一样。                  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ42",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "若某离心泵的叶轮转速足够快，且设泵的强度足够大，则理论上泵的吸上高度Hg可达无限大。   （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ43",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "输送液体的密度越大，泵的扬程越小。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ44",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "往复泵的流量随扬程增加而减少。   （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ45",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "往复泵理论上扬程与流量无关，可以达到无限大。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ46",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "文丘里流量计较孔板流量计的能量损失大。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ47",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "相对密度为l.5的液体密度为l500kg／m3。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ48",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "扬程为20m的离心泵，不能把水输送到20m的高度。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ49",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "液体的相对密度是指某液体在一定温度下的密度与水277K，标准大气压下纯水的密度之比。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ50",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "液体密度与离心泵的特性参数中的轴功率N有关。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ51",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "用孔板流量计测量液体流量时，被测介质的温度变化会影响测量精度。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ52",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "用一U形管差压计测某一压强差，现换一口径比原来大的U形管差压计来测量同一压强差，指示液与前U形管相同，则所测得的读数R/与前U形管的读数R相同。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ53",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "由离心泵和某一管路组成的输送系统，其工作点由泵铭牌上的流量和扬程所决定。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ54",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "在连通着的同一种静止流体内，处于同一水平面的各点压强相等，而与容器的形状无关。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ55",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "在同材质同直径同长度的水平和垂直直管内，若流过的液体量相同，则在垂直管内产生的阻力大于水平管内产生的阻力。     （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ56",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "在稳定流动过程中，流体流经各等截面处的体积流量相等。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ57",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "只要流动参数随位置变化就是不稳定流动。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ58",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "转子流量计的转子位子越高，流量越大。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ59",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "转子流量计也称等压降、等流速流量计。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ60",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "一般泵出口管比进口管径要细些。（　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ61",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "离心泵关闭出口伐运转时间不宜过大，否则会引起不良后果。（　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ62",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "流体密度与比重物理意义一样。（　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ63",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "流体流动的雷诺数越大，流体流动的阻力系数也越大（　）。",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ64",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "液体输送单元操作属于动量传递过程。（　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ65",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "一离心泵的扬程为50米，表示该泵能将液体送到50米的高处。（　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ66",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "当离心泵发生气缚或汽蚀现象时，处理的方法均相同。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ67",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "当汽蚀发生时，离心泵的入口真空表读数增大。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ68",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "工厂中两台并联的离心泵，总是一开一闭。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ69",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "关小离心泵的进口阀，可能导致汽蚀现象。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ70",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "化工生产中常用液封来控制液体的出口压力。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ71",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "将含晶体10％的悬浮液送往料槽宜选用往复泵。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ72",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "降低离心泵的安装高度就可以避免发生气缚现象。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ73",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "截止阀安装时应使管路流体由下而上流过阀座口。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ74",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "离心泵的安装高度超过允许安装高度时，将可能发生气缚现象。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ75",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "离心泵的泵内有空气是引起离心泵气缚现象的原因  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ76",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "离心泵的密封环损坏会导致泵的流量下降。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ77",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "离心泵的汽蚀是因管内有空气所至的不正常操作现象。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ78",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "离心泵地开启前，泵后阀应处在打开的状态。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ79",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "离心泵工作时，泵轴带动叶轮旋转，叶片之间的液体随叶轮一起旋转，产生了较大的离心力。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ80",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "离心泵流量调节阀门安装在出口的主要目的是为了防止汽蚀。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ81",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "离心泵启动后打不上压，可以连续多次启动，即可开车正常。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ82",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "离心泵停车时，单级泵应先停电，多级泵应先关出口阀。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ83",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "离心泵停车时要先关出口阀后断电。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ84",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "离心泵吸不上液体是气蚀现象。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ85",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "离心泵在调节流量时是用回路来调节的。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ86",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "离心泵在试用过程中，电机被烧坏，事故原因有两方面：一方面是发生汽蚀现象；另一方面是填料压得太紧，开泵前未进行盘车。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ87",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "离心泵在运行中，若关闭出口阀，则泵的流量为零，扬程也为零。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ88",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "离心泵最常用的流量调节方法是改变吸入阀的开度。   （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ89",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "离心压缩机的“喘振”现象是由于进气量超过上限所引起的。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ90",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "流体的流量一定，所选的管径越小，其流体输送成本越低。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ91",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "某离心泵运行一年后发现有气缚现象，应降低泵的安装高度  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ92",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "输送液体的密度越大，泵的扬程越小。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ93",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "水环真空泵是属于液体输送机械。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ94",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "往复泵流量调节既可以通过旁路调节，也可以通过出口管路阀门调节。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ95",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "往复泵适于高扬程、小流量的清洁液体  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ96",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "往复泵有自吸作用，安装高度没有限制。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ97",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "为了防止汽蚀，离心泵的调节阀安装在入口管线上。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ98",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "小管路除外，一般对于常拆管路应采用法兰连接。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ99",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "旋涡泵是离心泵，因此可以用出口阀调节流量。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ100",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "液体物料只能采用泵输送。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ101",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "用节流孔板测量流量时，流量越小测量误差越小。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ102",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "用转子流量计测流体流量时，随流量增加转子两侧压差值将增加。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ103",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "由于泵内存在气体，使离心泵启动时无法正常输送液体而产生汽蚀现象。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ104",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "在氨水泵出口处有漏液现象，应切换到备用氨水泵，并进行及时维修。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ105",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "在离心泵的吸入管末端安装单向底阀是为了防止“气蚀”。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ106",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "在启动旋转泵时，出口阀应关闭。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ107",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "在运转过程中，滚动轴承的温度一般不应大于65℃。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ108",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "闸阀的特点是密封性能较好，流体阻力小，具有一定的调节流量性能，适用于控制清洁液体，安装时没有方向。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ109",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "转子流量计可以安装在垂直管路上，也可以在倾斜管路上使用。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ110",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "离心泵的最小连续流量为额定流量的30%－40%，否则泵运行不稳定或发热。（　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ111",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "由于黏性介质系数KQ小于1，所以同样操作条件下，离心泵输送油时的流量比输送水时的流量要小。    （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ112",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "由于黏性介质系数KH小于1，所以同样操作条件下，离心泵输送水的扬程比输送油的扬程要大一些。    （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ113",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "泵检修后试车时应充分排气，因泵启动后气体不易排出。（　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ114",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "断4112P1泵填料泄漏情况的最好方法是观察底部排放水的情况。（　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ115",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "离心泵并闭出口阀试车时，最小流量阀应打开。（　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ116",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "离心泵的最小连续流量为额定流量的30%～40%，否则泵运行不稳定或发热。（　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "LJ117",
+   "type": "judge",
+   "category": "流体输送",
+   "stem": "离心泵的扬程与转速的平方根成正比关系。（　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC01",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "“在一般过滤操作中，实际上起到主要介质作用的是滤饼层而不是过滤介质本身”，“滤渣就是滤饼”，则（　）",
+   "options": [
+    "这两种说法都对",
+    "两种说法都不对",
+    "只有第一种说法正确",
+    "只有第二种说法正确"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC02",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "板框压滤机洗涤速率为恒压过滤最终速率的1/4，这一规律只有在（　）时才成立",
+   "options": [
+    "过滤时的压差与洗涤时的压差相同",
+    "滤液的黏度与洗涤液的黏度相同",
+    "过滤压差与洗涤压差相同且滤液的黏度与洗涤液的黏度相同",
+    "过滤压差与洗涤压差相同，滤液的黏度与洗涤液的黏度相同，且过滤面积与洗涤面积相同"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC03",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "尘粒在电除尘器中的运动是 （　） 。",
+   "options": [
+    "匀速直线运动",
+    "自由落体运动",
+    "变速运动",
+    "静止的"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC04",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "对标准旋风分离器系列，下列说法正确的是（　）",
+   "options": [
+    "尺寸大，则处理量大，但压降也大",
+    "尺寸大，则分离效率高，且压降小",
+    "尺寸小，则处理量小，分离效率高",
+    "尺寸小，则分离效率差，且压降大"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC05",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "多层降尘室是根据（　）原理而设计的",
+   "options": [
+    "含尘气体处理量与降尘室的层数无关",
+    "含尘气体处理量与降尘室的高度无关",
+    "含尘气体处理量与降尘室的直径无关",
+    "含尘气体处理量与降尘室的大小无关"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC06",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "固体颗粒直径增加，其沉降速度（　）。",
+   "options": [
+    "减小",
+    "不变",
+    "增加",
+    "不能确定"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC07",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "过滤操作中滤液流动遇到阻力是（　）",
+   "options": [
+    "过滤介质阻力",
+    "滤饼阻力",
+    "过滤介质和滤饼阻力之和",
+    "无法确定"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC08",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "过滤常数K与（　）无关。",
+   "options": [
+    "滤液黏度",
+    "过滤面积",
+    "滤浆浓度",
+    "滤饼的压缩性"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC09",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "过滤速率与（　）成反比",
+   "options": [
+    "操作压差和滤液黏度",
+    "滤液黏度和滤渣厚度",
+    "滤渣厚度和颗粒直径",
+    "颗粒直径和操作压差"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC10",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "含尘气体通过长4m、宽3m、高1m的降尘室，已知颗粒的沉降速度为0.25m/s，则降尘室的生产能力为（　）",
+   "options": [
+    "3 m3/s",
+    "1 m3/s",
+    "0.75 m3/s",
+    "6 m3/s"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC11",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "恒压过滤，过滤常数K值增大则过滤速度（　）。",
+   "options": [
+    "加快",
+    "减慢",
+    "不变",
+    "不能确定"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC12",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "降尘室的高度减小，生产能力将（　）",
+   "options": [
+    "增大",
+    "不变",
+    "减小",
+    "以上答案都不正确"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC13",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "矩形沉降槽的宽为1.2m，用来处理流量为60m3/h、颗粒的沉降速度为2.8×10-3m/s的悬浮污水，则沉降槽的长至少需要（　）",
+   "options": [
+    "2m",
+    "5m",
+    "8m",
+    "10m"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC14",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "自由沉降的意思是（　）",
+   "options": [
+    "颗粒在沉降过程中受到的流体阻力可忽略不计",
+    "颗粒开始的降落速度为零，没有附加一个初始速度",
+    "颗粒在降落的方向上只受重力作用，没有离心力等的作用",
+    "颗粒间不发生碰撞或接触的情况下的沉降过程"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC15",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "颗粒在空气中的自由沉降速度（　）颗粒在水中自由沉降速度。",
+   "options": [
+    "大于",
+    "等于",
+    "小于",
+    "无法判断"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC16",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "可引起过滤速率减小的原因是（　）。",
+   "options": [
+    "滤饼厚度减小",
+    "液体黏度减小",
+    "压力差减小",
+    "过滤面积增大"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC17",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "离心分离的基本原理是固体颗粒产生的离心力（　）液体产生的离心力",
+   "options": [
+    "小于",
+    "等于",
+    "大于",
+    "两者无关"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC18",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "离心分离因数的表达式为（　）",
+   "options": [
+    "α=ωR／g",
+    "α=ωg／R",
+    "α=ωR2／g",
+    "α=ω2R／g"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC19",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "某粒径的颗粒在降尘室中沉降，若降尘室的高度增加一倍，则该降尘室的生产能力将 （　）",
+   "options": [
+    "增加一倍",
+    "为原来1/2",
+    "不变",
+    "不确定"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC20",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "球形固体颗粒在重力沉降槽内作自由沉降，当操作处于层流沉降区时，升高悬浮液的温度，粒子的沉降速度将（　）。",
+   "options": [
+    "增大",
+    "不变",
+    "减小",
+    "无法判断"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC21",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "若沉降室高度降低，则沉降时间（　）；生产能力（　）。",
+   "options": [
+    "增加，下降",
+    "不变，增加",
+    "缩短，不变",
+    "缩短，增加"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC22",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "推导过滤基本方程时，一个基本的假设是（　）",
+   "options": [
+    "滤液在介质中呈湍流流动",
+    "滤液在介质中呈层流流动",
+    "滤液在滤渣中呈湍流流动",
+    "滤液在滤渣中呈层流流动"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC23",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "微粒在降尘室内能除去的条件为：停留时间（　）它的尘降时间",
+   "options": [
+    "不等于",
+    "大于或等于",
+    "小于",
+    "大于或小于"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC24",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "为使离心机有较大的分离因数和保证转鼓有足够的机械强度，应采用（　）的转鼓。",
+   "options": [
+    "高转速、大直径",
+    "高转速、小直径",
+    "低转速、大直径",
+    "低转速，小直径"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC25",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "下列哪一个分离过程不属于非均相物系的分离过程（　）",
+   "options": [
+    "沉降",
+    "结晶",
+    "过滤",
+    "离心分离"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC26",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "下列哪个因素不影响旋转真空过滤机的生产能力（　）",
+   "options": [
+    "过滤面积",
+    "转速",
+    "过滤时间",
+    "浸没角"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC27",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "下列说法正确的是（　）。",
+   "options": [
+    "滤浆黏性越大过滤速度越快",
+    "滤浆黏性越小过滤速度越快",
+    "滤浆中悬浮颗粒越大过滤速度越快",
+    "滤浆中悬浮颗粒越小，过滤速度越快"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC28",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "下列用来分离气一固非均相物系的是（　）",
+   "options": [
+    "板框压滤机",
+    "转筒真空过滤机",
+    "袋滤器",
+    "三足式离心机"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC29",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "旋风分离器的进气口宽度B值增大，其临界直径（　）",
+   "options": [
+    "减小",
+    "增大",
+    "不变",
+    "不能确定"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC30",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "旋风分离器主要是利用（　）的作用使颗粒沉降而达到分离",
+   "options": [
+    "重力",
+    "惯性离心力",
+    "静电场",
+    "重力和惯性离心力"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC31",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "以下表达式中正确的是（　）",
+   "options": [
+    "过滤速率与过滤面积平方A2成正比",
+    "过滤速率与过滤面积A成正比",
+    "过滤速率与所得滤液体积V成正比",
+    "过滤速率与虚拟滤液体积Ve成反比"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC32",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "以下过滤机是连续式过滤机的是（　）",
+   "options": [
+    "箱式叶滤机",
+    "真空叶滤机",
+    "回转真空过滤机",
+    "板框压滤机"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC33",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "与降尘室的生产能力无关的是（　）",
+   "options": [
+    "降尘室的长",
+    "降尘室的宽",
+    "降尘室的高",
+    "颗粒的沉降速度"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC34",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "在讨论旋风分离器分离性能时，临界直径这一术语是指（　）",
+   "options": [
+    "旋风分离器效率最高时的旋风分离器的直径",
+    "旋风分离器允许的最小直径",
+    "旋风分离器能够全部分离出来的最小颗粒的直径",
+    "能保持滞流流型时的最大颗粒直径。"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC35",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "在外力作用下，使密度不同的两相发生相对运动而实现分离的操作是（　）。",
+   "options": [
+    "蒸馏",
+    "沉降",
+    "萃取",
+    "过滤"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC36",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "在重力场中，微小颗粒的沉降速度与（　）无关",
+   "options": [
+    "粒子的几何形状",
+    "粒子的尺寸大小",
+    "流体与粒子的密度",
+    "流体的速度"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC37",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "当其他条件不变时，提高回转真空过滤机的转速，则过滤机的生产能力（　）",
+   "options": [
+    "提高",
+    "提高",
+    "不变",
+    "不一定"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC38",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "拟采用一个降尘室和一个旋风分离器来除去某含尘气体中的灰尘，则较适合的安排是（　）。",
+   "options": [
+    "降尘室放在旋风分离器之前",
+    "降尘室放在旋风分离器之后",
+    "降尘室和旋风分离器并联",
+    "方案A、B均可"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC39",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "如果气体处理量较大，可以采取两个以上尺寸较小的旋风分离器（　）使用",
+   "options": [
+    "串联",
+    "并联",
+    "先串联后并联",
+    "先并联后串联"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC40",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "通常悬浮液的分离宜在（　）下进行。",
+   "options": [
+    "高温",
+    "低温",
+    "常温"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC41",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "下列不影响过滤速度的因素的是（　）",
+   "options": [
+    "悬浮液体的性质",
+    "悬浮液的高度",
+    "滤饼性质",
+    "过滤介质"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC42",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "下列措施中不一定能有效地提高过滤速率的是（　）",
+   "options": [
+    "加热滤浆",
+    "在过滤介质上游加压",
+    "在过滤介质下游抽真空",
+    "及时卸渣"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC43",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "下列物系中，不可以用旋风分离器加以分离的是（　）",
+   "options": [
+    "悬浮液",
+    "含尘气体",
+    "酒精水溶液",
+    "乳浊液"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC44",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "下列物系中，可以用过滤的方法加以分离的是（　）。",
+   "options": [
+    "悬浮液",
+    "空气",
+    "酒精水溶液",
+    "乳浊液"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC45",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "现有一乳浊液要进行分离操作，可采用（　）",
+   "options": [
+    "沉降器",
+    "三足式离心机",
+    "碟式离心机",
+    "板框过滤机"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC46",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "现有一需分离的气固混合物，其固体颗粒平均尺寸在10μm左右，适宜的气固相分离器是（　）。",
+   "options": [
+    "旋风分离器",
+    "重力沉降器",
+    "板框过滤机",
+    "真空抽滤机"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC47",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "以下过滤机是连续式过滤机（　）。",
+   "options": [
+    "箱式叶滤机",
+    "真空叶滤机",
+    "回转真空过滤机",
+    "板框压滤机"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC48",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "用板框压滤机组合时，应将板、框按（　）顺序安装。",
+   "options": [
+    "123123123…",
+    "123212321…",
+    "3121212…",
+    "132132132…"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC49",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "用降尘室除去烟气中的尘粒，因某种原因使进入降尘室的烟气温度上升，若气体流量不变，含尘情况不变，降尘室出口气体的含尘量将（　）。",
+   "options": [
+    "变大",
+    "不变",
+    "变小",
+    "不确定"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC50",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "用于分离气-固非均相混合物的离心设备是（　）。",
+   "options": [
+    "降尘室",
+    "旋风分离器",
+    "过滤式离心机",
+    "转鼓真空过滤机"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC51",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "有一高温含尘气流，尘粒的平均直径在2～3μm，现要达到较好的除尘效果，可采用（　）",
+   "options": [
+    "降尘室",
+    "旋风分离器",
+    "湿法除尘",
+    "袋滤器"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC52",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "欲提高降尘室的生产能力，主要的措施是（　）",
+   "options": [
+    "提高降尘室的高度",
+    "延长沉降时间",
+    "增大沉降面积",
+    "都可以"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC53",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "在①旋风分离器、②降尘室、③袋滤器、④静电除尘器等除尘设备中，能除去气体中颗粒的直径符合由大到小的顺序的是（　）",
+   "options": [
+    "①②③④",
+    "④③①②",
+    "②①③④",
+    "②①④③"
+   ],
+   "answer": [
+    2
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FC54",
+   "type": "single",
+   "category": "非均相分离",
+   "stem": "在一个过滤周期中，为了达到最大生产能力（　）",
+   "options": [
+    "过滤时间应大于辅助时间",
+    "过滤时间应小于辅助时间",
+    "过滤时间应等于辅助时间",
+    "过滤加洗涤所需时间等于1/2周期"
+   ],
+   "answer": [
+    3
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ01",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "板框压滤机的过滤时间等于其他辅助操作时间总和时，其生产能力最大。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ02",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "板框压滤机的整个操作过程分为过滤、洗涤、卸渣和重装四个阶段。根据经验，当板框压滤机的过滤时间等于其它辅助操作时间总和时，其生产能力最大。   （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ03",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "板框压滤机是一种连续性的过滤设备。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ04",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "沉降分离的原理是依据分散物质与分散介质之间的黏度差来分离的。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ05",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "沉降分离要满足的基本条件是，停留时间不小于沉降时间，且停留时间越大越好。（　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ06",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "分离过程可以分为机械分离和传质分离过程两大类。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ07",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "过滤、沉降属于传质分离过程。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ08",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "过滤操作是分离悬浮液的有效方法之一。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ09",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "过滤速率与过滤面积成正比。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ10",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "将降尘室用隔板分层后，若能l00％除去的最小颗粒直径要求不变，则生产能力将变大；沉降速度不变，沉降时间变小。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ11",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "降尘室的生产能力不仅与降尘室的宽度和长度有关，而且与降尘室的高度有关。（　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ12",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "降尘室的生产能力与降尘室的底面积、高度及层降速度有关。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ13",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "降尘室的生产能力只与沉降面积和颗粒沉降速度有关，而与高度无关。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ14",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "颗粒的自由沉降是指颗粒间不发生碰撞或接触等相互影响的情况下的沉降过程。（　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ15",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "离心分离因数越大其分离能力越强。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ16",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "要使固体颗粒在沉降器内从流体中分离出来，颗粒沉降所需要的时间必须大于颗粒在器内的停留时间。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ17",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "在除去某粒径的颗粒时，若降尘室的高度增加一倍，则其生产能力不变  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ18",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "在斯托克斯区域内粒径为l6μm及8μm的两种颗粒在同一旋风分离器中沉降，则两种颗粒的离心沉降速度之比为2。   （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ19",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "在一般过滤操作中，实际上起到主要介质作用的是滤饼层而不是过滤介质本身。 （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ20",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "在重力场中，固体颗粒的沉降速度与颗粒几何形状无关。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ21",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "直径越大的旋风分离器，其分离效率越差。   （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ22",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "板框压滤机的滤板和滤框，可根据生产要求进行任意排列。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ23",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "采用在过滤介质上游加压的方法可以有效地提高过滤速率。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ24",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "沉降器具有澄清液体和增稠悬浮液的双重功能。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ25",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "过滤操作适用于分离含固体物质的非均相物系。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ26",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "将滤浆冷却可提高过滤速率。   （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ27",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "利用电力来分离非均相物系可以彻底将非均相物系分离干净。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ28",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "滤浆与洗涤水是同一条管路进入压滤机的。                      （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ29",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "气固分离时，选择分离设备，依颗粒从大到小分别采用沉降室、旋风分离器、袋滤器  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ30",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "为提高离心机的分离效率，通常采用小直径，高转速的转鼓。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    0
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ31",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "旋风除尘器能够使全部粉尘得到分离  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ32",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "欲提高降尘室的生产能力，主要的措施是提高降尘室的高度。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ33",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "在过滤操作中，过滤介质必须将所有颗粒都截留下来。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ34",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "重力沉降设备比离心沉降设备分离效果更好，而且设备体积也较小。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ35",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "助滤剂只能单独使用。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ36",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "转鼓真空过滤机在生产过程中，滤饼厚度达不到要求，主要是由于真空度过低。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "FJ37",
+   "type": "judge",
+   "category": "非均相分离",
+   "stem": "转筒真空过滤机是一种间歇性的过滤设备。  （　）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": [
+    1
+   ],
+   "analysis": "（原文件未提供解析）",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "DX01",
+   "type": "multi",
+   "category": "流体流动",
+   "stem": "关于流体静力学基本方程，下列说法正确的有（　）。",
+   "options": [
+    "适用于不可压缩流体",
+    "静止流体中同一水平面上各点的压强相等",
+    "压强随深度增加而增大",
+    "适用于可压缩流体"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "analysis": "静力学基本方程适用于不可压缩流体（液体和低速气体），静止流体中同一水平面压强相等，压强随深度增加而增大；对于可压缩流体（如高压气体），密度变化较大，需使用更复杂的方程。",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "DX02",
+   "type": "multi",
+   "category": "流体流动",
+   "stem": "关于流体静力学基本方程p=p₀+ρgh，下列说法正确的有（　）。",
+   "options": [
+    "适用于静止、连续的不可压缩流体",
+    "同一静止连通器内，同一水平面上各点压强相等",
+    "压强随深度增加而增大",
+    "适用于可压缩流体"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "analysis": "静力学基本方程适用于静止、连续的不可压缩流体；同一连通器内同一水平面压强相等，压强随深度增加而增大；可压缩流体需考虑密度变化，不适用该简化方程。",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "DX03",
+   "type": "multi",
+   "category": "流体流动",
+   "stem": "关于流体静力学基本方程的应用，下列说法正确的有（　）。",
+   "options": [
+    "可用于测量压强",
+    "可用于确定液面高度",
+    "可用于计算管路阻力",
+    "可用于计算流体在管道中的流速"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "analysis": "静力学方程可用于测压（如U形管压差计）和确定液面高度；管路阻力和流速计算需用伯努利方程。",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "DX04",
+   "type": "multi",
+   "category": "流体流动",
+   "stem": "理想流体伯努利方程表达的原理有（　）。",
+   "options": [
+    "能量守恒定律",
+    "机械能守恒",
+    "质量守恒定律",
+    "动量守恒定律"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "analysis": "伯努利方程本质是能量守恒定律，对于理想流体（无黏性），表达的是机械能守恒；质量守恒对应连续性方程，动量守恒对应动量方程。",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "DX05",
+   "type": "multi",
+   "category": "流体流动",
+   "stem": "理想流体伯努利方程成立的前提条件包括（　）。",
+   "options": [
+    "流体不可压缩",
+    "流动为稳定流动",
+    "流体无黏性",
+    "只受重力作用"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "analysis": "伯努利方程推导基于不可压缩、无黏性、稳定流动且仅受重力作用的假设。",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "DX06",
+   "type": "multi",
+   "category": "流体流动",
+   "stem": "伯努利方程中，流体的机械能包括（　）。",
+   "options": [
+    "位能",
+    "静压能",
+    "动能",
+    "内能"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "analysis": "伯努利方程中机械能包括位能、静压能和动能；内能属于热能，不在机械能范畴。",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "DX07",
+   "type": "multi",
+   "category": "流体流动",
+   "stem": "实际流体在等径水平管内稳定流动时，下列说法正确的有（　）。",
+   "options": [
+    "流体从总机械能高处流向总机械能低处",
+    "静压能逐渐降低",
+    "动能保持不变",
+    "位能保持不变"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "analysis": "等径水平管内，流速不变（动能不变），高度不变（位能不变），由于存在阻力损失，总机械能降低，静压能逐渐降低。",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "DX08",
+   "type": "multi",
+   "category": "流体流动",
+   "stem": "流体在圆形直管内作滞流（层流）流动时，下列说法正确的有（　）。",
+   "options": [
+    "速度分布呈抛物线形",
+    "管中心处流速最大",
+    "管壁处流速为零",
+    "平均流速为最大流速的一半"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "analysis": "滞流时速度分布为抛物线，管中心速度最大，管壁处无滑移速度为零，平均流速为最大流速的0.5倍。",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "DX09",
+   "type": "multi",
+   "category": "流体流动",
+   "stem": "下列措施中，能减小流体在管路中流动阻力损失的有（　）。",
+   "options": [
+    "减小管路长度",
+    "减少不必要的阀门和管件",
+    "适当增大管径",
+    "管路尽量走直线"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "analysis": "减小管长、减少管件、增大管径（降低流速）、管路走直线（减少局部阻力）都能减小阻力损失。",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "DX10",
+   "type": "multi",
+   "category": "流体流动",
+   "stem": "关于流体在管道中的流动阻力，下列说法正确的有（　）。",
+   "options": [
+    "包括直管阻力和局部阻力",
+    "直管阻力与管长成正比",
+    "局部阻力主要由阀门、管件等引起",
+    "阻力损失与流速的平方成正比（湍流时）"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "analysis": "流动阻力包括直管阻力和局部阻力；直管阻力与管长成正比；局部阻力由阀门、管件等引起；湍流时阻力损失与流速平方近似成正比。",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "DX11",
+   "type": "multi",
+   "category": "流体输送机械",
+   "stem": "离心泵的主要性能参数包括（　）。",
+   "options": [
+    "流量",
+    "扬程",
+    "轴功率",
+    "效率"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "analysis": "离心泵的主要性能参数包括流量、扬程、轴功率、效率和转速。",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "DX12",
+   "type": "multi",
+   "category": "流体输送机械",
+   "stem": "离心泵的工作点取决于（　）",
+   "options": [
+    "泵的特性曲线",
+    "管路特性曲线",
+    "输送液体的性质",
+    "泵的转速"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "analysis": "离心泵的工作点是泵的特性曲线与管路特性曲线的交点，故选 AB。",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "DX13",
+   "type": "multi",
+   "category": "流体输送机械",
+   "stem": "关于离心泵的汽蚀现象，下列说法正确的有（　）。",
+   "options": [
+    "泵内局部压强低于液体饱和蒸汽压时发生",
+    "会产生噪音和振动",
+    "会损坏叶轮和泵壳",
+    "启动前灌泵可以防止汽蚀"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "analysis": "汽蚀是泵内局部压强低于液体饱和蒸气压时产生的，会引起噪声、振动并损坏叶轮和泵壳；启动前灌泵防止的是气缚而不是汽蚀，故选 ABC。",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "DX14",
+   "type": "multi",
+   "category": "流体输送机械",
+   "stem": "往复泵的特点包括（　）。",
+   "options": [
+    "属于正位移泵",
+    "流量与压头无关",
+    "不能通过调节出口阀门调节流量",
+    "适用于小流量、高压头的场合"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "analysis": "往复泵是正位移泵，理论流量只与活塞行程和频率有关，与压头无关；不能通过调节出口阀门调节流量（会导致压强急剧升高），通常采用旁路调节；适用于小流量、高压头场合。",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "DX15",
+   "type": "multi",
+   "category": "流体输送机械",
+   "stem": "往复泵与离心泵相比，其特点包括（　）。",
+   "options": [
+    "具有自吸能力",
+    "流量更均匀",
+    "适用于高黏度液体输送",
+    "扬程取决于管路特性"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "analysis": "往复泵具有自吸能力，适用于高黏度液体；流量脉动较大；扬程取决于管路特性（与离心泵不同）。",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "DX16",
+   "type": "multi",
+   "category": "流体输送机械",
+   "stem": "离心式压缩机的主要性能参数包括（　）。",
+   "options": [
+    "排气量",
+    "排气压力",
+    "压缩比",
+    "效率"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "analysis": "离心式压缩机主要性能参数包括排气量、排气压力、压缩比、效率和转速。",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "DX17",
+   "type": "multi",
+   "category": "非均相分离",
+   "stem": "过滤操作的推动力可以包括（　）。",
+   "options": [
+    "重力",
+    "压差",
+    "惯性离心力",
+    "电磁力"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "analysis": "过滤推动力可以是重力、压差或惯性离心力，工业上以压差应用最广；电磁力不是常规过滤的推动力。",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "DX18",
+   "type": "multi",
+   "category": "非均相分离",
+   "stem": "影响过滤速率的因素包括（　）。",
+   "options": [
+    "过滤推动力",
+    "滤饼的阻力",
+    "过滤介质的阻力",
+    "滤液的黏度"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "analysis": "过滤速率受推动力、滤饼阻力、介质阻力和滤液黏度共同影响。",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "DX19",
+   "type": "multi",
+   "category": "非均相分离",
+   "stem": "影响颗粒在降尘室中沉降速度的因素有（　）。",
+   "options": [
+    "颗粒的粒径",
+    "颗粒与流体的密度差",
+    "流体的黏度",
+    "降尘室的高度"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "analysis": "根据斯托克斯定律，沉降速度与粒径平方、密度差成正比，与流体黏度成反比；降尘室高度影响沉降时间，但不影响沉降速度本身。",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "DX20",
+   "type": "multi",
+   "category": "非均相分离",
+   "stem": "关于重力沉降，下列说法正确的有（　）。",
+   "options": [
+    "颗粒沉降速度取决于颗粒与流体的密度差",
+    "颗粒粒径越大，沉降速度越快",
+    "流体黏度越大，沉降速度越慢",
+    "沉降速度始终不变"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "analysis": "重力沉降速度与密度差、粒径正相关，与黏度负相关；颗粒在沉降初期加速，达到终端速度后匀速，并非始终不变。",
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "DX21",
+   "type": "multi",
+   "category": "非均相分离",
+   "stem": "关于过滤介质的选择，下列说法正确的有（　）。",
+   "options": [
+    "应具有足够的机械强度",
+    "应具有适当的孔隙率",
+    "应具有化学稳定性",
+    "孔隙越大越好"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "analysis": "过滤介质应具有足够机械强度、适当孔隙率和化学稳定性；孔隙过大可能导致滤液浑浊，并非越大越好。",
+   "verified": true,
+   "note": ""
+  }
+ ]
+}
