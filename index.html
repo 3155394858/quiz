@@ -172,6 +172,19 @@ body{
 .picker-item:active{transform:scale(.99)}
 .picker-item.on{border-color:var(--pri);background:#eef3fb}
 .picker-item .tick{width:20px;font-size:17px;color:var(--pri);flex:0 0 20px}
+
+/* ---------- 题型筛选 / 标签页 / 收藏 ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{flex:1 1 auto;min-width:62px;padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);
+      background:#fff;color:#555;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.tabs{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tab{flex:1 0 auto;padding:8px 11px;border-radius:10px;border:1.5px solid var(--line);background:#fff;
+     color:#555;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap}
+.tab.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.favbtn{background:none;border:1px solid var(--line);border-radius:8px;padding:1px 7px;font-size:12px;
+        color:var(--sub);cursor:pointer;font-family:inherit;line-height:1.7;white-space:nowrap}
+.favbtn.on{color:var(--warn);border-color:#f0d9a8;background:#fff7e6}
 </style>
 </head>
 <body>
@@ -193,6 +206,12 @@ body{
       </div>
     </div>
 
+    <!-- 题型筛选（仅正确答案题库显示） -->
+    <div class="card" id="scopeCard" style="display:none">
+      <h3 style="margin-bottom:10px">刷题范围</h3>
+      <div class="chips" id="scopeChips"></div>
+    </div>
+
     <div class="statrow">
       <div class="stat"><span class="n" id="statAcc">–</span><span class="l">正确率</span></div>
       <div class="stat"><span class="n" id="statDone">0</span><span class="l">已练题数</span></div>
@@ -212,6 +231,11 @@ body{
     <div class="card clickable" onclick="showView('view-wrong');renderWrong()">
       <h3>📕 错题本</h3>
       <p id="wrongHint">答错的题会自动收进来。</p>
+    </div>
+
+    <div class="card clickable" onclick="openFav()">
+      <h3>⭐ 收藏</h3>
+      <p id="favHint">查看收藏的题目。</p>
     </div>
 
     <div class="card clickable" onclick="showView('view-stats');renderStats()">
@@ -246,7 +270,10 @@ body{
     <div class="card">
       <div class="qmeta">
         <span id="qTypeLabel"></span>
-        <span id="qCatLabel"></span>
+        <span style="display:flex;align-items:center;gap:8px">
+          <span id="qCatLabel"></span>
+          <button class="favbtn" id="qFavBtn" onclick="toggleFavCurrent()">☆ 收藏</button>
+        </span>
       </div>
       <div class="qstem" id="qStem"></div>
       <div id="qOptions"></div>
@@ -319,6 +346,7 @@ body{
       <h1>错题本</h1>
       <span class="badge" id="wrongCount"></span>
     </div>
+    <div id="wrongTabs"></div>
     <div id="wrongBody"></div>
   </section>
 
@@ -328,7 +356,28 @@ body{
       <button class="back" onclick="showView('view-home');renderHome()">‹</button>
       <h1>统计</h1>
     </div>
+    <div id="statsTabs"></div>
     <div id="statsBody"></div>
+  </section>
+
+  <!-- ============ 收藏 ============ -->
+  <section id="view-fav" class="view">
+    <div class="topbar">
+      <button class="back" onclick="showView('view-home');renderHome()">‹</button>
+      <h1>收藏</h1>
+      <span class="badge" id="favCount"></span>
+    </div>
+    <div id="favBody"></div>
+  </section>
+
+  <!-- ============ 收藏题目列表 ============ -->
+  <section id="view-fav-list" class="view">
+    <div class="topbar">
+      <button class="back" onclick="showView('view-fav');renderFav()">‹</button>
+      <h1 id="favListTitle">收藏题</h1>
+      <span class="badge" id="favListCount"></span>
+    </div>
+    <div id="favListBody"></div>
   </section>
 
 </div>
@@ -355,6 +404,14 @@ let BANK = [];       // 当前题库的题目
 let S = null;        // 全局状态 {currentBank, banks:{bankId:{wrongBook,history,stats}}}
 let cur = null;      // 当前题库的进度引用（S.banks[currentBank]）
 let Q = null;        // 当前答题状态
+
+/* 题型筛选 & 分库：仅「正确答案题库」按题型分开记 */
+const SPLIT_BANK = "correct-answers";
+const SCOPE_KEYS = ["all", "single", "multi", "judge"];
+const SCOPE_NAME = { all: "全部", single: "单选", multi: "多选", judge: "判断" };
+let wrongScope = "all";   // 错题本当前标签
+let statsScope = "all";   // 统计当前标签
+let favType = null;       // 收藏当前查看的题型
 
 /* 读取题库清单 */
 function loadBanks() {
@@ -437,7 +494,38 @@ function bindBankState() {
   b.wrongBook = b.wrongBook || {};
   b.history = b.history || [];
   b.stats = b.stats || { answered: 0, correct: 0 };
+  b.fav = b.fav || {};
   cur = b;
+  if (isSplitBank()) ensureSplitState(b);
+}
+
+function isSplitBank() { return S && S.currentBank === SPLIT_BANK; }
+
+function newBucket() {
+  return { stats: { answered: 0, correct: 0 }, wrongBook: {}, history: [] };
+}
+
+function ensureSplitState(b) {
+  b.buckets = b.buckets || {};
+  if (!b.buckets.all && (b.stats || b.wrongBook || b.history)) {
+    // 旧版数据（还没分题型时）归入「全部」这一份
+    b.buckets.all = {
+      stats: b.stats || { answered: 0, correct: 0 },
+      wrongBook: b.wrongBook || {},
+      history: b.history || []
+    };
+  }
+  SCOPE_KEYS.forEach(k => { if (!b.buckets[k]) b.buckets[k] = newBucket(); });
+  if (!SCOPE_KEYS.includes(b.filter)) b.filter = "all";
+}
+
+/* 取数据桶：分库题库按题型取，其他题库就是 cur */
+function bucket(key) {
+  if (isSplitBank()) {
+    ensureSplitState(cur);
+    return cur.buckets[key || cur.filter || "all"];
+  }
+  return cur;
 }
 
 function saveState() {
@@ -530,8 +618,11 @@ function judgeAnswer(q, resp) {
 function renderHome() {
   const total = BANK.length;
   const meta = (BANKS.find(b => b.id === S.currentBank)) || {};
-  const st = (cur && cur.stats) || { answered: 0, correct: 0 };
-  const wb = (cur && cur.wrongBook) || {};
+  const split = isSplitBank();
+  const scope = split ? (cur.filter || "all") : "all";
+  const b = split ? bucket(scope) : cur;
+  const st = (b && b.stats) || { answered: 0, correct: 0 };
+  const wb = (b && b.wrongBook) || {};
   const wrongN = Object.keys(wb).length;
 
   const name = meta.name || "刷题";
@@ -546,12 +637,42 @@ function renderHome() {
   $("statAcc").textContent = st.answered
     ? Math.round(st.correct / st.answered * 100) + "%"
     : "–";
+  const tail = split ? "（" + SCOPE_NAME[scope] + "）" : "";
   $("wrongHint").textContent = wrongN
-    ? "当前有 " + wrongN + " 道错题待复习。"
+    ? "当前有 " + wrongN + " 道错题待复习" + tail + "。"
     : "还没有错题，继续保持。";
   $("homeMeta").textContent = total
     ? "题库 " + total + " 道 · 数据存在本机浏览器"
     : "";
+
+  // 题型筛选卡片（仅正确答案题库）
+  const sc = $("scopeCard");
+  if (!split) {
+    sc.style.display = "none";
+  } else {
+    sc.style.display = "";
+    ensureSplitState(cur);
+    const box = $("scopeChips");
+    box.innerHTML = "";
+    SCOPE_KEYS.forEach(k => {
+      const n = k === "all" ? BANK.length : BANK.filter(q => q.type === k).length;
+      const chip = document.createElement("button");
+      chip.className = "chip" + (cur.filter === k ? " on" : "");
+      chip.textContent = SCOPE_NAME[k] + " " + n;
+      chip.onclick = () => {
+        cur.filter = k;
+        saveState();
+        renderHome();
+      };
+      box.appendChild(chip);
+    });
+  }
+
+  // 收藏入口提示
+  const favN = Object.keys(cur.fav || {}).filter(id => BANK.some(q => q.id === id)).length;
+  $("favHint").textContent = favN
+    ? "已收藏 " + favN + " 道，按题型查看，可一键刷收藏题。"
+    : "答题时点右上角「☆ 收藏」，收藏的题会出现在这里。";
 }
 
 /* ============================================================ 题库切换 */
@@ -587,6 +708,9 @@ function switchBank(bankId) {
 
   const target = BANKS.find(b => b.id === bankId) || {};
   Q = null;
+  wrongScope = "all";
+  statsScope = "all";
+  favType = null;
   S.currentBank = bankId;
   saveState();
   closeBankPicker();
@@ -604,24 +728,35 @@ function switchBank(bankId) {
     });
 }
 
+function scopeQuestions(scope) {
+  if (scope === "all") return BANK.slice();
+  return BANK.filter(q => q.type === scope);
+}
+
 /* ============================================================ 练习模式 */
 function startPractice() {
   if (!BANK.length) { toast("题库为空"); return; }
 
+  const scope = isSplitBank() ? (cur.filter || "all") : "default";
+  const base = isSplitBank() ? scopeQuestions(scope) : BANK;
+  if (!base.length) { toast("这个题型下没有题目"); return; }
+  const wb = bucket(scope).wrongBook || {};
+
   // 优先错题，其余按顺序
-  const wrongIds = Object.keys(cur.wrongBook);
+  const wrongIds = Object.keys(wb);
   let list;
   if (wrongIds.length) {
-    const wrongQs = wrongIds.map(id => BANK.find(q => q.id === id)).filter(Boolean);
-    const rest = shuffle(BANK.filter(q => !cur.wrongBook[q.id]));
+    const wrongQs = wrongIds.map(id => base.find(q => q.id === id)).filter(Boolean);
+    const rest = shuffle(base.filter(q => !wb[q.id]));
     list = wrongQs.concat(rest);
     toast("先练 " + wrongQs.length + " 道错题");
   } else {
-    list = shuffle(BANK);
+    list = shuffle(base);
   }
 
   Q = {
     mode: "practice",
+    scope: scope,
     list: list,
     idx: 0,
     resp: {},
@@ -629,7 +764,7 @@ function startPractice() {
     // 练习统计
     right: 0, wrong: 0
   };
-  $("quizTitle").textContent = "练习";
+  $("quizTitle").textContent = isSplitBank() ? ("练习 · " + SCOPE_NAME[scope]) : "练习";
   $("quizMode").textContent = "即时判定";
   $("examBar").style.display = "none";
   $("pracBar").style.display = "";
@@ -658,6 +793,14 @@ function renderQuestion() {
   $("qTypeLabel").textContent = TYPE_NAME[q.type] || q.type;
   $("qCatLabel").textContent = (q.category || "") + (q.verified ? "" : " ⚠️ 答案存疑");
   $("qStem").textContent = q.stem;
+
+  // 收藏按钮状态
+  const favOn = isFav(q.id);
+  const fbtn = $("qFavBtn");
+  if (fbtn) {
+    fbtn.textContent = favOn ? "★ 已收藏" : "☆ 收藏";
+    fbtn.className = "favbtn" + (favOn ? " on" : "");
+  }
 
   // 选项区
   const box = $("qOptions");
@@ -813,27 +956,28 @@ function doJudge() {
   Q.judged[q.id] = true;
 
   // 统计 + 错题本
-  cur.stats = cur.stats || { answered: 0, correct: 0 };
-  cur.stats.answered++;
+  const b = bucket(Q.scope);
+  b.stats = b.stats || { answered: 0, correct: 0 };
+  b.stats.answered++;
   if (r.ok) {
-    cur.stats.correct++;
+    b.stats.correct++;
     Q.right++;
     // 错题本里连续答对 2 次移出
-    const w = cur.wrongBook[q.id];
+    const w = b.wrongBook[q.id];
     if (w) {
       w.streak = (w.streak || 0) + 1;
       if (w.streak >= 2) {
-        delete cur.wrongBook[q.id];
+        delete b.wrongBook[q.id];
         toast("已掌握，移出错题本");
       }
     }
   } else {
     Q.wrong++;
-    const w = cur.wrongBook[q.id] || { count: 0, streak: 0 };
+    const w = b.wrongBook[q.id] || { count: 0, streak: 0 };
     w.count = (w.count || 0) + 1;
     w.streak = 0;
     w.last = new Date().toISOString();
-    cur.wrongBook[q.id] = w;
+    b.wrongBook[q.id] = w;
   }
   saveState();
   renderQuestion();
@@ -894,15 +1038,21 @@ const EXAM_MINUTES = 90; // 时长
 function startExam() {
   if (!BANK.length) { toast("题库为空"); return; }
 
-  const n = Math.min(EXAM_SIZE, BANK.length);
-  const picked = shuffle(BANK).slice(0, n);
+  const scope = isSplitBank() ? (cur.filter || "all") : "default";
+  const base = isSplitBank() ? scopeQuestions(scope) : BANK;
+  if (!base.length) { toast("这个题型下没有题目"); return; }
 
-  if (BANK.length < EXAM_SIZE) {
-    toast("题库只有 " + BANK.length + " 道，本次全部抽取", 2600);
+  const n = Math.min(EXAM_SIZE, base.length);
+  const picked = shuffle(base).slice(0, n);
+
+  if (base.length < EXAM_SIZE) {
+    toast((isSplitBank() ? "「" + SCOPE_NAME[scope] + "」" : "题库") +
+          "只有 " + base.length + " 道，本次全部抽取", 2600);
   }
 
   Q = {
     mode: "exam",
+    scope: scope,
     list: picked,
     idx: 0,
     resp: {},
@@ -913,7 +1063,7 @@ function startExam() {
     submitted: false
   };
 
-  $("quizTitle").textContent = "考试";
+  $("quizTitle").textContent = isSplitBank() ? ("考试 · " + SCOPE_NAME[scope]) : "考试";
   $("quizMode").textContent = n + " 题 / " + EXAM_MINUTES + " 分钟";
   $("examBar").style.display = "";
   $("pracBar").style.display = "none";
@@ -1002,6 +1152,8 @@ function submitExam(force) {
   Q.submitted = true;
   stopTimer();
 
+  const b = bucket(Q.scope);
+
   // 评分
   let right = 0;
   const detail = [];
@@ -1009,11 +1161,11 @@ function submitExam(force) {
     const r = judgeAnswer(q, Q.resp[q.id]);
     if (r.ok) right++;
     else {
-      const w = cur.wrongBook[q.id] || { count: 0, streak: 0 };
+      const w = b.wrongBook[q.id] || { count: 0, streak: 0 };
       w.count = (w.count || 0) + 1;
       w.streak = 0;
       w.last = new Date().toISOString();
-      cur.wrongBook[q.id] = w;
+      b.wrongBook[q.id] = w;
     }
     detail.push({
       id: q.id,
@@ -1027,18 +1179,18 @@ function submitExam(force) {
   const wrong = total - right;
   const usedMin = Math.round((Date.now() - Q.startAt) / 60000);
 
-  cur.stats = cur.stats || { answered: 0, correct: 0 };
-  cur.stats.answered += total;
-  cur.stats.correct += right;
+  b.stats = b.stats || { answered: 0, correct: 0 };
+  b.stats.answered += total;
+  b.stats.correct += right;
 
-  cur.history.unshift({
+  b.history.unshift({
     time: new Date().toISOString(),
     total: total,
     right: right,
     wrong: wrong,
     minutes: usedMin
   });
-  if (cur.history.length > 50) cur.history.length = 50;
+  if (b.history.length > 50) b.history.length = 50;
 
   saveState();
 
@@ -1086,8 +1238,10 @@ function reviewPaper() {
     const card = document.createElement("div");
     card.className = "card";
     let html = '<div class="qmeta"><span>第 ' + (i + 1) + " 题 · " +
-      (TYPE_NAME[q.type] || "") + "</span><span>" +
-      (q.category || "") + "</span></div>";
+      (TYPE_NAME[q.type] || "") + '</span><span style="display:flex;align-items:center;gap:8px">' +
+      escapeHtml(q.category || "") +
+      '<button class="favbtn' + (isFav(q.id) ? " on" : "") + '" onclick="toggleFav(\'' + q.id + '\');this.textContent=isFav(\'' + q.id + '\')?\'★ 已收藏\':\'☆ 收藏\';this.className=\'favbtn\'+(isFav(\'' + q.id + '\')?\' on\':\'\')">' +
+      (isFav(q.id) ? "★ 已收藏" : "☆ 收藏") + "</button></span></div>";
     html += '<div class="qstem" style="font-size:15.5px">' + escapeHtml(q.stem) + "</div>";
 
     const resp = d.resp || { picked: [], text: "" };
@@ -1122,34 +1276,66 @@ function reviewPaper() {
 }
 
 /* ============================================================ 错题本 */
+function renderTabsInto(el, active, countFn, onPick) {
+  el.innerHTML = "";
+  el.className = "tabs";
+  SCOPE_KEYS.forEach(k => {
+    const b = document.createElement("button");
+    b.className = "tab" + (k === active ? " on" : "");
+    b.textContent = SCOPE_NAME[k] + " " + countFn(k);
+    b.onclick = () => onPick(k);
+    el.appendChild(b);
+  });
+}
+
 function renderWrong() {
-  const ids = Object.keys(cur.wrongBook);
+  const split = isSplitBank();
+  if (split) {
+    ensureSplitState(cur);
+    if (!SCOPE_KEYS.includes(wrongScope)) wrongScope = "all";
+    renderTabsInto($("wrongTabs"), wrongScope,
+      k => Object.keys(bucket(k).wrongBook).length,
+      k => { wrongScope = k; renderWrong(); });
+  } else {
+    $("wrongTabs").innerHTML = "";
+  }
+
+  const wb = split ? bucket(wrongScope).wrongBook : cur.wrongBook;
+  const ids = Object.keys(wb);
   $("wrongCount").textContent = ids.length + " 道";
   const box = $("wrongBody");
   box.innerHTML = "";
 
   if (!ids.length) {
+    const emptyTxt = split
+      ? ("「" + SCOPE_NAME[wrongScope] + "」下还没有错题")
+      : "还没有错题";
     box.innerHTML = '<div class="empty"><div class="ico">🎉</div>' +
-      "<p>还没有错题</p><p>答错的题会自动收进来</p></div>";
+      "<p>" + emptyTxt + "</p><p>答错的题会自动收进来</p></div>";
     return;
   }
 
   // 重做按钮
   const btn = document.createElement("button");
   btn.className = "btn pri mb";
-  btn.textContent = "重做全部错题（" + ids.length + " 道）";
+  btn.textContent = "重做" + (split ? SCOPE_NAME[wrongScope] + "错题" : "全部错题") +
+    "（" + ids.length + " 道）";
   btn.onclick = redoWrong;
   box.appendChild(btn);
 
   ids.forEach(id => {
     const q = BANK.find(x => x.id === id);
     if (!q) return;
-    const w = cur.wrongBook[id];
+    const w = wb[id];
+    const favOn = isFav(q.id);
     const d = document.createElement("div");
     d.className = "witem";
     d.innerHTML = '<div class="wtop"><span class="small">' +
       (TYPE_NAME[q.type] || "") + " · " + (q.category || "") +
-      '</span><span class="wcount">错 ' + (w.count || 1) + " 次</span></div>" +
+      '</span><span style="display:flex;align-items:center;gap:6px">' +
+      '<button class="favbtn' + (favOn ? " on" : "") + '" onclick="toggleFav(\'' + q.id + '\');this.textContent=isFav(\'' + q.id + '\')?\'★ 已收藏\':\'☆ 收藏\';this.className=\'favbtn\'+(isFav(\'' + q.id + '\')?\' on\':\'\')">' +
+      (favOn ? "★ 已收藏" : "☆ 收藏") + "</button>" +
+      '<span class="wcount">错 ' + (w.count || 1) + " 次</span></span></div>" +
       '<div class="wstem">' + escapeHtml(q.stem) + "</div>" +
       '<div class="analysis" style="margin-top:10px"><b>解析：</b>' +
       escapeHtml(q.analysis || "（无解析）") + "</div>";
@@ -1158,11 +1344,13 @@ function renderWrong() {
 }
 
 function redoWrong() {
-  const ids = Object.keys(cur.wrongBook);
+  const split = isSplitBank();
+  const wb = split ? bucket(wrongScope).wrongBook : cur.wrongBook;
+  const ids = Object.keys(wb);
   const list = ids.map(id => BANK.find(q => q.id === id)).filter(Boolean);
   if (!list.length) return;
-  Q = { mode: "practice", list: list, idx: 0, resp: {}, judged: {}, right: 0, wrong: 0 };
-  $("quizTitle").textContent = "错题重做";
+  Q = { mode: "practice", scope: split ? wrongScope : "default", list: list, idx: 0, resp: {}, judged: {}, right: 0, wrong: 0 };
+  $("quizTitle").textContent = "错题重做" + (split ? " · " + SCOPE_NAME[wrongScope] : "");
   $("quizMode").textContent = list.length + " 道";
   $("examBar").style.display = "none";
   $("pracBar").style.display = "";
@@ -1175,33 +1363,41 @@ function redoWrong() {
 
 /* ============================================================ 统计 */
 function renderStats() {
-  const st = cur.stats || { answered: 0, correct: 0 };
+  const split = isSplitBank();
+  let data;
+  if (split) {
+    ensureSplitState(cur);
+    if (!SCOPE_KEYS.includes(statsScope)) statsScope = "all";
+    renderTabsInto($("statsTabs"), statsScope,
+      k => Object.keys(bucket(k).wrongBook).length,
+      k => { statsScope = k; renderStats(); });
+    data = bucket(statsScope);
+  } else {
+    $("statsTabs").innerHTML = "";
+    data = cur;
+  }
+  const st = data.stats || { answered: 0, correct: 0 };
   const acc = st.answered ? Math.round(st.correct / st.answered * 100) : 0;
   const body = $("statsBody");
   body.innerHTML = "";
 
-  let html = '<div class="card"><h3>总览</h3>';
+  let html = '<div class="card"><h3>总览' + (split ? '（' + SCOPE_NAME[statsScope] + '）' : '') + '</h3>';
   html += '<p style="font-size:14px;line-height:2">';
   html += "累计作答：<b>" + st.answered + "</b> 题<br>";
   html += "答对：<b>" + st.correct + "</b> 题<br>";
   html += "总正确率：<b style='color:var(--pri)'>" + acc + "%</b><br>";
-  html += "错题本：<b>" + Object.keys(cur.wrongBook).length + "</b> 道";
+  html += "错题本：<b>" + Object.keys(data.wrongBook || {}).length + "</b> 道";
   html += "</p></div>";
 
-  // 分类掌握
-  const catMap = {};
-  body.innerHTML = html;
-  body.appendChild(makeEl(html));
-
-  // 重新组织：直接 innerHTML 拼
   let html2 = "";
-  // 分类统计（基于错题本推断，简版）
+  // 分类统计（基于错题本推断，简版；分库题库按当前范围）
+  const scopeQs = split && statsScope !== "all" ? BANK.filter(q => q.type === statsScope) : BANK;
   const cats = {};
-  BANK.forEach(q => {
+  scopeQs.forEach(q => {
     const c = q.category || "未分类";
     cats[c] = cats[c] || { total: 0, wrong: 0 };
     cats[c].total++;
-    if (cur.wrongBook[q.id]) cats[c].wrong++;
+    if (data.wrongBook && data.wrongBook[q.id]) cats[c].wrong++;
   });
   const catList = Object.keys(cats);
   if (catList.length) {
@@ -1218,10 +1414,10 @@ function renderStats() {
     html2 += "</div>";
   }
 
-  // 考试记录
-  if (cur.history && cur.history.length) {
-    html2 += '<div class="card mt"><h3>考试记录</h3>';
-    cur.history.slice(0, 10).forEach(h => {
+  // 考试记录（分库题库按当前题型）
+  if (data.history && data.history.length) {
+    html2 += '<div class="card mt"><h3>考试记录' + (split ? '（' + SCOPE_NAME[statsScope] + '）' : '') + '</h3>';
+    data.history.slice(0, 10).forEach(h => {
       const d = new Date(h.time);
       const rate = h.total ? Math.round(h.right / h.total * 100) : 0;
       html2 += '<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px">' +
@@ -1245,6 +1441,124 @@ function renderStats() {
 }
 
 function makeEl(html) { const d = document.createElement("div"); d.innerHTML = html; return d; }
+
+/* ============================================================ 收藏 */
+function isFav(id) { return !!(cur && cur.fav && cur.fav[id]); }
+
+function toggleFav(id) {
+  if (!cur) return false;
+  cur.fav = cur.fav || {};
+  const on = !cur.fav[id];
+  if (on) cur.fav[id] = true;
+  else delete cur.fav[id];
+  saveState();
+  toast(on ? "已收藏" : "已取消收藏");
+  return on;
+}
+
+function toggleFavCurrent() {
+  if (!Q || !Q.list || !Q.list[Q.idx]) return;
+  toggleFav(Q.list[Q.idx].id);
+  renderQuestion();
+}
+
+function favQuestions() {
+  return BANK.filter(q => isFav(q.id));
+}
+
+function openFav() {
+  showView("view-fav");
+  renderFav();
+}
+
+function renderFav() {
+  const favs = favQuestions();
+  $("favCount").textContent = favs.length + " 道";
+  const box = $("favBody");
+  box.innerHTML = "";
+  if (!favs.length) {
+    box.innerHTML = '<div class="empty"><div class="ico">⭐</div>' +
+      "<p>还没有收藏的题目</p><p>答题时点题目右上角的「☆ 收藏」就会出现在这里</p></div>";
+    return;
+  }
+  const order = ["single", "multi", "judge", "fill"];
+  const present = new Set(BANK.map(q => q.type));
+  const types = order.filter(t => present.has(t));
+  types.forEach(t => {
+    const list = favs.filter(q => q.type === t);
+    const d = document.createElement("div");
+    d.className = "card clickable";
+    d.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">' +
+      '<span style="font-size:16px;font-weight:600">' + (TYPE_NAME[t] || t) + '</span>' +
+      '<span style="display:flex;align-items:center;gap:8px"><span class="badge">' + list.length + ' 道</span>' +
+      '<span style="color:var(--sub)">查看 ›</span></span></div>';
+    d.onclick = () => { favType = t; showView("view-fav-list"); renderFavType(t); };
+    box.appendChild(d);
+  });
+}
+
+function renderFavType(t) {
+  const favs = favQuestions().filter(q => q.type === t);
+  $("favListTitle").textContent = "收藏 · " + (TYPE_NAME[t] || t);
+  $("favListCount").textContent = favs.length + " 道";
+  const box = $("favListBody");
+  box.innerHTML = "";
+  if (!favs.length) {
+    box.innerHTML = '<div class="empty"><div class="ico">⭐</div><p>这个题型下没有收藏的题目</p></div>';
+    return;
+  }
+  const btn = document.createElement("button");
+  btn.className = "btn pri mb";
+  btn.textContent = "刷收藏题（" + favs.length + " 道）";
+  btn.onclick = () => startFavPractice(t);
+  box.appendChild(btn);
+
+  favs.forEach(q => {
+    const favOn = isFav(q.id);
+    const d = document.createElement("div");
+    d.className = "witem";
+    let html = '<div class="wtop"><span class="small">' +
+      (TYPE_NAME[q.type] || "") + " · " + escapeHtml(q.category || "") +
+      '</span><span style="display:flex;align-items:center;gap:6px">' +
+      '<button class="favbtn' + (favOn ? " on" : "") + '" onclick="toggleFav(\'' + q.id + '\');renderFavType(\'' + t + '\')">' +
+      (favOn ? "★ 已收藏" : "☆ 收藏") + '</button></span></div>';
+    html += '<div class="wstem" style="font-weight:600;margin-bottom:8px">' + escapeHtml(q.stem) + '</div>';
+    if (q.type === "fill") {
+      html += '<div style="font-size:14px;margin:4px 0">正确答案：' + escapeHtml(q.answer.join(" 或 ")) + '</div>';
+    } else if (q.type === "judge") {
+      html += '<div style="font-size:14px;margin:4px 0">正确答案：' + (q.answer[0] === 0 ? "正确" : "错误") + '</div>';
+    } else {
+      q.options.forEach((opt, oi) => {
+        const right = q.answer.includes(oi);
+        html += '<div style="font-size:14px;margin:2px 0;color:' + (right ? "var(--ok)" : "inherit") + '">' +
+          LETTERS[oi] + ". " + escapeHtml(opt) + (right ? ' ✓' : '') + '</div>';
+      });
+      html += '<div class="small" style="margin-top:4px">正确答案：' +
+        q.answer.map(i => LETTERS[i]).join("") + '</div>';
+    }
+    if (q.analysis) {
+      html += '<div class="analysis" style="margin-top:10px"><b>解析：</b>' + escapeHtml(q.analysis) + '</div>';
+    }
+    d.innerHTML = html;
+    box.appendChild(d);
+  });
+}
+
+function startFavPractice(t) {
+  const list = shuffle(favQuestions().filter(q => q.type === t));
+  if (!list.length) { toast("没有收藏的题目"); return; }
+  const scope = isSplitBank() ? t : "default";
+  Q = { mode: "practice", scope: scope, list: list, idx: 0, resp: {}, judged: {}, right: 0, wrong: 0 };
+  $("quizTitle").textContent = "收藏刷题" + (TYPE_NAME[t] ? " · " + TYPE_NAME[t] : "");
+  $("quizMode").textContent = "即时判定";
+  $("examBar").style.display = "none";
+  $("pracBar").style.display = "";
+  $("pracActions").style.display = "";
+  $("examActions").style.display = "none";
+  $("sheetCard").style.display = "none";
+  showView("view-quiz");
+  renderQuestion();
+}
 
 /* ============================================================ 数据导出/导入 */
 function exportData() {
