@@ -24,6 +24,12 @@
       "name": "正确答案题库",
       "file": "bank-correct-answers.json",
       "desc": "流体输送 · 非均相分离 · 多选"
+    },
+    {
+      "id": "xisixiang",
+      "name": "习思想",
+      "file": "bank-xisixiang.json",
+      "desc": "导论 · 第一至十七章 · 单选 + 多选"
     }
   ]
 }
