@@ -405,10 +405,10 @@ let S = null;        // 全局状态 {currentBank, banks:{bankId:{wrongBook,hist
 let cur = null;      // 当前题库的进度引用（S.banks[currentBank]）
 let Q = null;        // 当前答题状态
 
-/* 题型筛选 & 分库：仅「正确答案题库」按题型分开记 */
-const SPLIT_BANK = "correct-answers";
-const SCOPE_KEYS = ["all", "single", "multi", "judge"];
-const SCOPE_NAME = { all: "全部", single: "单选", multi: "多选", judge: "判断" };
+/* 题型筛选 & 分库：这些题库按题型分开记（每个题库各自独立的筛选/统计/错题本/考试记录） */
+const SPLIT_BANKS = ["correct-answers", "xisixiang"];
+const SCOPE_KEYS = ["all", "single", "multi", "judge", "fill"];
+const SCOPE_NAME = { all: "全部", single: "单选", multi: "多选", judge: "判断", fill: "填空" };
 let wrongScope = "all";   // 错题本当前标签
 let statsScope = "all";   // 统计当前标签
 let favType = null;       // 收藏当前查看的题型
@@ -499,7 +499,13 @@ function bindBankState() {
   if (isSplitBank()) ensureSplitState(b);
 }
 
-function isSplitBank() { return S && S.currentBank === SPLIT_BANK; }
+function isSplitBank() { return S && SPLIT_BANKS.indexOf(S.currentBank) !== -1; }
+
+/* 当前题库实际有题的题型（决定首页按钮和错题本/统计的标签） */
+function scopeKeyList() {
+  const types = ["single", "multi", "judge", "fill"];
+  return ["all"].concat(types.filter(t => BANK.some(q => q.type === t)));
+}
 
 function newBucket() {
   return { stats: { answered: 0, correct: 0 }, wrongBook: {}, history: [] };
@@ -516,14 +522,16 @@ function ensureSplitState(b) {
     };
   }
   SCOPE_KEYS.forEach(k => { if (!b.buckets[k]) b.buckets[k] = newBucket(); });
-  if (!SCOPE_KEYS.includes(b.filter)) b.filter = "all";
+  if (!scopeKeyList().includes(b.filter)) b.filter = "all";
 }
 
 /* 取数据桶：分库题库按题型取，其他题库就是 cur */
 function bucket(key) {
   if (isSplitBank()) {
     ensureSplitState(cur);
-    return cur.buckets[key || cur.filter || "all"];
+    const k = key || cur.filter || "all";
+    if (!cur.buckets[k]) cur.buckets[k] = newBucket();
+    return cur.buckets[k];
   }
   return cur;
 }
@@ -645,7 +653,7 @@ function renderHome() {
     ? "题库 " + total + " 道 · 数据存在本机浏览器"
     : "";
 
-  // 题型筛选卡片（仅正确答案题库）
+  // 题型筛选卡片（分库题库）
   const sc = $("scopeCard");
   if (!split) {
     sc.style.display = "none";
@@ -654,7 +662,7 @@ function renderHome() {
     ensureSplitState(cur);
     const box = $("scopeChips");
     box.innerHTML = "";
-    SCOPE_KEYS.forEach(k => {
+    scopeKeyList().forEach(k => {
       const n = k === "all" ? BANK.length : BANK.filter(q => q.type === k).length;
       const chip = document.createElement("button");
       chip.className = "chip" + (cur.filter === k ? " on" : "");
@@ -1279,7 +1287,7 @@ function reviewPaper() {
 function renderTabsInto(el, active, countFn, onPick) {
   el.innerHTML = "";
   el.className = "tabs";
-  SCOPE_KEYS.forEach(k => {
+  scopeKeyList().forEach(k => {
     const b = document.createElement("button");
     b.className = "tab" + (k === active ? " on" : "");
     b.textContent = SCOPE_NAME[k] + " " + countFn(k);
@@ -1292,7 +1300,7 @@ function renderWrong() {
   const split = isSplitBank();
   if (split) {
     ensureSplitState(cur);
-    if (!SCOPE_KEYS.includes(wrongScope)) wrongScope = "all";
+    if (!scopeKeyList().includes(wrongScope)) wrongScope = "all";
     renderTabsInto($("wrongTabs"), wrongScope,
       k => Object.keys(bucket(k).wrongBook).length,
       k => { wrongScope = k; renderWrong(); });
@@ -1367,7 +1375,7 @@ function renderStats() {
   let data;
   if (split) {
     ensureSplitState(cur);
-    if (!SCOPE_KEYS.includes(statsScope)) statsScope = "all";
+    if (!scopeKeyList().includes(statsScope)) statsScope = "all";
     renderTabsInto($("statsTabs"), statsScope,
       k => Object.keys(bucket(k).wrongBook).length,
       k => { statsScope = k; renderStats(); });
